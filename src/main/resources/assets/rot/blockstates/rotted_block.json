@@ -2,16 +2,28 @@
   "variants": {
     "": [
       {
-        "model": "rot:block/rotted_block", "weight": 5
+        "model": "rot:block/rotted_block", "weight": 4
       },
       {
-        "model": "rot:block/rotted_block_mirrored", "weight": 5
+        "model": "rot:block/rotted_block_mirrored", "weight": 4
       },
       {
-        "model": "rot:block/rotted_block", "y": 180, "weight": 5
+        "model": "rot:block/rotted_block", "y": 180, "weight": 4
       },
       {
-        "model": "rot:block/rotted_block_mirrored", "y": 180, "weight": 5
+        "model": "rot:block/rotted_block_mirrored", "y": 180, "weight": 4
+      },
+      {
+        "model": "rot:block/rotted_block_var2", "weight": 6
+      },
+      {
+        "model": "rot:block/rotted_block_var2_mirrored", "weight": 6
+      },
+      {
+        "model": "rot:block/rotted_block_var2", "y": 180, "weight": 6
+      },
+      {
+        "model": "rot:block/rotted_block_var2_mirrored", "y": 180, "weight": 6
       },
       {
         "model": "rot:block/rotted_block_stiff", "weight": 10
