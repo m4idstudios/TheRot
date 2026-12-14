@@ -11,6 +11,7 @@ import dev.doctorm4id.rot.content.block.RottedFloraBlock
 import dev.doctorm4id.rot.content.item.ChunkWand
 import dev.doctorm4id.rot.content.item.CursorWand
 import dev.doctorm4id.rot.content.item.InfestWand
+import dev.doctorm4id.rot.content.item.VineWand
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
@@ -39,6 +40,7 @@ object ModContent : M4idAutoRegistrar {
 
 	val CHUNK_WAND_ITEM by "chunk_wand" forItem { ChunkWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
+	val VINW_WAND_ITEM by "vine_wand" forItem { VineWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
 
 

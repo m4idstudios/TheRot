@@ -1,7 +1,6 @@
 package dev.doctorm4id.rot.content.item
 
 import dev.doctorm4id.rot.systems.CursorManager
-import dev.doctorm4id.rot.systems.InfestationSystem
 import dev.doctorm4id.rot.systems.VirtualChunkCursor
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component

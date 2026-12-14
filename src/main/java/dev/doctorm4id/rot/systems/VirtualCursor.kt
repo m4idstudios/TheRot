@@ -45,7 +45,11 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 
 	// These gets overridden anyway.
 	protected open fun isTarget(level: Level, pos: BlockPos): Boolean = !getWorld().getBlockState(pos).`is`(ModContent.BlockTags.ROT_FAMILY)
-	protected open fun changeBlock(pos: BlockPos) { getWorld().setBlock(pos, ModContent.NULL_CYAN.defaultBlockState(), 3) }
+	protected open fun changeBlock(pos: BlockPos) {
+		if (getWorld().setBlock(pos, ModContent.NULL_CYAN.defaultBlockState(), 3)) {
+			onBlockPlaced(pos)
+		}
+	}
 	protected open fun isObstructed(state: BlockState, pos: BlockPos): Boolean {
 		//if (BlockUtil.getBlockDistanceSquared(origin, pos) > 20 * 20) return true
 		//if (StoatBlockUtil.isAir(state)) return true
@@ -53,10 +57,18 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 
 		return false
 	}
+	protected open fun onBlockPlaced(pos: BlockPos) {}
+	protected open fun neighborOffsets(): Array<BlockPos> = NEIGHBOR_OFFSETS
+	protected open fun usesDirectTargeting(): Boolean = false
+	protected open fun findDirectTarget(): BlockPos? = null
+	protected open fun onSearchFailed() {
+		setState(State.FINISHED)
+	}
 
 	private fun hasExpired(): Boolean {
 		return (getWorld().gameTime - creationTime) > M4id.Tick.convertMinutesToTicks(1)
 	}
+	//
 
 	override fun tick() {
 		if (hasExpired()) {
@@ -73,7 +85,7 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 		}
 	}
 
-	private fun startSearch() {
+	fun startSearch() {
 		searchQueue.clear()
 		positionsSearched.clear()
 		target = null
@@ -82,6 +94,11 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 	}
 
 	private fun searchTick(): Boolean {
+		if (usesDirectTargeting()) {
+			target = findDirectTarget()
+			return true
+		}
+
 		val iterations = 32
 
 		repeat(iterations) {
@@ -99,19 +116,19 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 				return true
 			}
 
-			val FACKYOU = getWorld().random.nextInt(NEIGHBOR_OFFSETS.size)
+			val offsets = neighborOffsets()
+			val startIndex = getWorld().random.nextInt(offsets.size)
 
-			for (i in NEIGHBOR_OFFSETS.indices) {
-				val offset = NEIGHBOR_OFFSETS[(FACKYOU + i) % NEIGHBOR_OFFSETS.size]
+			for (i in offsets.indices) {
+				val offset = offsets[(startIndex + i) % offsets.size]
 				val neighbor = currentBlock.offset(offset)
 				val longPos = neighbor.asLong()
 
-				if (positionsSearched.add(longPos) && !isObstructed(getWorld().getBlockState(neighbor), neighbor)) {
+				if (
+					positionsSearched.add(longPos) &&
+					!isObstructed(getWorld().getBlockState(neighbor), neighbor)
+				) {
 					searchQueue.add(neighbor)
-
-/*					if (!level.getBlockState(neighbor).`is`(ModContent.BlockTags.ROT_FAMILY)) {
-						level.setBlock(neighbor, Blocks.LIGHT_GRAY_STAINED_GLASS.defaultBlockState(), 3)
-					}*/
 				}
 			}
 		}
@@ -121,7 +138,7 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 
 	private fun finishSearch(foundTarget: BlockPos?) {
 		if (foundTarget == null) {
-			setState(State.FINISHED)
+			onSearchFailed()
 		} else {
 			visitedPositions.clear()
 			setState(State.EXPLORING)
@@ -139,7 +156,7 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 		var minDistanceSq = Long.MAX_VALUE
 		val bestPositions = ArrayList<BlockPos>()
 
-		for (offset in NEIGHBOR_OFFSETS) {
+		for (offset in neighborOffsets()) {
 			val neighbor = pos.offset(offset)
 
 			if (isObstructed(getWorld().getBlockState(neighbor), neighbor))

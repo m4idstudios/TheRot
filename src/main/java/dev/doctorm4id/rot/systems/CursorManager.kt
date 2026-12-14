@@ -18,6 +18,13 @@ object CursorManager {
 		return cursor
 	}
 
+	fun createVineVirtualCursor(level: ServerLevel, pos: BlockPos): VirtualVinesCursor {
+		val cursor = VirtualVinesCursor(level)
+		cursor.moveTo(pos.x, pos.y, pos.z)
+		addVirtualCursor(cursor)
+		return cursor
+	}
+
 	fun addVirtualCursor(entity: ICursor) {
 		virtualCursor.insetCursor(entity)
 	}
