@@ -23,35 +23,33 @@ Early Looks/Peaks Downloads Available In Discord.
 
 </div>
 
----
+# ! Important Notice !
+Due to recent post and actions that Videocult said and did, I no longer want to associate with anything rainworld related anymore.
+Of what Videocult has said in this [**post**](https://fxtwitter.com/VideocultMedia/status/2130109765661421727 
+) and there reaction to use of AI.
 
-<div align="center">
-  
-### (Description Updated: November 25th, 2026.)
+**What does this mean for The Rot?**
 
-</div>
+Everything relating to rainworld will be taken out, and will most likely redesign the mod's art. To be no longer rainworld's rot.
+This includes everything in the future as well, the mod will now be it's own thing.
 
----
+Hope you understand this decision.
 
 # Creator Note
 - **The Rot does NOT begin spreading on its own.** This is why the mod is currently in **Alpha**. To start an infection, enter Creative Mode and right-click a block using the **Cursor Wand**.
 
-- I am currently just using modrinth/curseforge to act as a way for people to playtest and give feedback!
-
 - **This will almost certainly destroy your world.** Please test in a backup or disposable world.
-
-- Constructive criticism, feedback, feature requests, suggestions, bug reports, and contributions are always welcome and greatly appreciated!
 
 - Will most likely not support 1.20.1 anymore, because updating a entire library that breaks on 1.20.1 is painfull. Unless a lord and savior saves the day and make the library work on 1.20.1.
 
 - I do very much have a mental health battle, so please be patient as I develop the mod. :)
- 
-- Rainworld o.o
 
 - There is **no** AI used at all.
 
+- I am currently just using modrinth/curseforge to act as a way for people to playtest and give feedback! Constructive criticism, feedback, feature requests, suggestions, bug reports, and contributions are always welcome and greatly appreciated!
+
 # FaQ
-- **When next update?** Whenever modrinth approves my library that is required from the update. Matter of fact you can see a Early look in Discord/Github, make sure to install the M4id library.
+- **When next update?** Whenever modrinth approves my library that is required from the update. Matter of fact you can see a Early look in Discord/Github, make sure to install the M4id library. Along with the redesign of the mod. (Reason being shown in the important notice.)
 
 - **Are you going to support Neoforge?** Yes, in the next update there will be support for neoforge. In the early looks there is a neoforge download.
 
@@ -103,11 +101,12 @@ Attribution is appreciated, but not required!
 
 **However, I dont really recommend using the mod in modpacks YET.** It is still in **Alpha**, ofc and major changes, adjustments, and annoying bugs are to be expected. This is after all just a way to have people playtest the mod! Here be dragons!
 
+
 ---
 
 <div align="center">
-
-**By M4id Studios.**
+  
+**(Description Updated: December 7th, 2026.)**
 
 </div>
 
