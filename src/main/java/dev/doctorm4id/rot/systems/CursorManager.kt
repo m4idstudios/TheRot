@@ -36,24 +36,24 @@ object CursorManager {
 	}
 
 	fun tick() {
-		if (list.isEmpty()) return
-
-		val maxCursors = 1128
+		if (virtualCursor.list.isEmpty()) return
 
 		if (cleanCooldown-- <= 0) {
 			virtualCursor.clean()
 			cleanCooldown = 20
-
-			TheRot.LOGGER.debug("Cursor Size: $maxCursors")
 		}
 
-		val toProcess = list.filter { !it.isExpired() }.take(maxCursors)
+		val maxCursors = 1128
+		val cursors = virtualCursor.list
+		val total = cursors.size
+		if (total == 0) return
+		val budget = minOf(total, maxCursors)
 
-		for (list in toProcess) {
-			list.tick()
+		repeat(budget) {
+			val c = cursors.getOrNull((virtualCursorIndex + it) % total) ?: return@repeat
+			if (!c.isExpired()) c.tick()
 		}
-
-		//TheRot.LOGGER.info("Cursor Size: ${toProcess.size}")
+		virtualCursorIndex = (virtualCursorIndex + budget) % total
 	}
 }
 

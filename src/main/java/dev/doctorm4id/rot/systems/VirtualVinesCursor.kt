@@ -162,9 +162,3 @@ class VirtualVinesCursor(level: ServerLevel) : VirtualCursor(level) {
 		return true
 	}
 }
-
-// Temp, will move to M4id sometime.
-fun BlockPos.isExposedToAirAdjacent(level: Level): Boolean =
-	adjacentNeighbors().any { neighbor ->
-		level.getBlockState(neighbor).isNotSolid(level, neighbor)
-	}
