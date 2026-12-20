@@ -44,6 +44,7 @@ object ModContent : M4idAutoRegistrar {
 
 
 
+
 	val BLOOMING_CYST_BLOCK by "blooming_cyst" forBlock { BloomingCystBlock(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
 		.mapColor(MapColor.COLOR_PURPLE)
@@ -125,7 +126,7 @@ object ModContent : M4idAutoRegistrar {
 		}
 
 		private fun createMinecraft(name: String): TagKey<Block> {
-			return TagKey.create(Registries.BLOCK, TheRot().id(name))
+			return TagKey.create(Registries.BLOCK, ResourceLocation("minecraft", name))
 		}
 	}
 }
