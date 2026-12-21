@@ -5,7 +5,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
-import net.peanuuutz.tomlkt.Toml
+import dev.eav.tomlkt.Toml
 import org.gradle.api.NamedDomainObjectContainer
 import java.util.*
 
@@ -49,12 +49,11 @@ sealed class Loader(val id: String) {
 				description = ctx.description,
 				icon = "assets/icon.png",
 				license = ctx.licenseName,
-				accessWidener = "aw/${ctx.currentMcVersion}.accesswidener",
+				accessWidener = "${ctx.currentMcVersion}.accesswidener",
 				entrypoints = mapOf(
 					"main" to listOf("${ctx.modGroup}.${ctx.modId}.platform.fabric.FabricEntrypoint"),
 					"client" to listOf("${ctx.modGroup}.${ctx.modId}.platform.fabric.FabricClientEntrypoint"),
-					"fabric-datagen" to listOf("${ctx.modGroup}.${ctx.modId}.platform.fabric.datagen.FabricDataGeneratorEntrypoint"),
-					"kambrik" to listOf("dev.doctorm4id.rot.core.ModContent")
+					"fabric-datagen" to listOf("${ctx.modGroup}.${ctx.modId}.platform.fabric.datagen.FabricDataGeneratorEntrypoint")
 				),
 				mixins = listOf("${ctx.modId}.mixins.json"),
 				depends = ctx.extension.dependencies.required.associate { it.modid.get() to it.fabricLikeVersionRange.get() },
@@ -68,7 +67,7 @@ sealed class Loader(val id: String) {
 
 	sealed class ForgeLike(id: String) : Loader(id) {
 		override val excludedResources = listOf(
-			"fabric.mod.json", "aw/*.accesswidener", ".cache"
+			"fabric.mod.json", "*.accesswidener", ".cache"
 		)
 
 		override fun generateManifest(ctx: Context): String {
@@ -93,6 +92,7 @@ sealed class Loader(val id: String) {
 			addDeps(ctx.extension.dependencies.incompatible, "incompatible")
 
 			val manifest = ForgeManifest(
+				modLoader = if (this is NeoForge) "kotlinforforge" else "javafml",
 				license = ctx.licenseName,
 				issueTrackerURL = ctx.issuesUrl,
 				mods = listOf(

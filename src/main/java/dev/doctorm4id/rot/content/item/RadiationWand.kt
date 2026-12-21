@@ -1,0 +1,49 @@
+package dev.doctorm4id.rot.content.item
+
+import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import net.minecraft.core.BlockPos
+import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.context.UseOnContext
+import net.minecraft.world.level.Level
+
+class RadiationWand(properties : Properties) : Item(properties) {
+	override fun useOn(ctx: UseOnContext): InteractionResult {
+		val level = ctx.level
+		if (level is ServerLevel) {
+			val crouching = ctx.player?.isCrouching
+			val targetPos: BlockPos = ctx.clickedPos
+
+			if (crouching!!) { RadiationSystem.addAt(level, targetPos, 10F) }
+
+			if (!crouching) { RadiationSystem.addAt(level, targetPos, 1F) }
+
+			return InteractionResult.SUCCESS
+		}
+
+		return InteractionResult.SUCCESS
+	}
+
+	override fun appendHoverText(
+		itemStack: ItemStack,
+		tooltipContext: TooltipContext,
+		list: List<Component>,
+		tooltipFlag: TooltipFlag
+	) {
+		val tooltip = list as MutableList<Component>
+
+		tooltip.add(Component.translatable("tooltip.rot.radiation_wand"))
+	}
+
+	override fun inventoryTick(itemStack: ItemStack, level: Level, entity: Entity, i: Int, bl: Boolean) {
+		if (!level.isClientSide && entity is Player) {
+			entity.displayClientMessage(Component.literal(RadiationSystem.levelAt(level as ServerLevel, entity.blockPosition()).toString()), true)
+		}
+	}
+}

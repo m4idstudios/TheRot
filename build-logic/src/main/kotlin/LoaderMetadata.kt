@@ -3,6 +3,8 @@ import kotlinx.serialization.json.JsonObject
 
 @Serializable
 data class FabricManifest(
+	val modLoader: String = "javafml",
+	val loaderVersion: String = "[2,)",
 	val schemaVersion: Int = 1,
 	val id: String,
 	val name: String,

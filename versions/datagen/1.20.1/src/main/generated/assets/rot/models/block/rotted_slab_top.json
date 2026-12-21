@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "rot:block/rotted_block",
-    "side": "rot:block/rotted_block",
-    "top": "rot:block/rotted_block"
-  }
-}

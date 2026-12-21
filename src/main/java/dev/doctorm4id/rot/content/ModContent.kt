@@ -8,21 +8,26 @@ import dev.doctorm4id.rot.TheRot
 import dev.doctorm4id.rot.content.block.BloomingCystBlock
 import dev.doctorm4id.rot.content.block.RotVeinBlock
 import dev.doctorm4id.rot.content.block.RottedFloraBlock
+import dev.doctorm4id.rot.content.block.RadiationGasBlock
+import dev.doctorm4id.rot.content.effect.RadiationEffect
 import dev.doctorm4id.rot.content.item.ChunkWand
 import dev.doctorm4id.rot.content.item.CursorWand
 import dev.doctorm4id.rot.content.item.InfestWand
+import dev.doctorm4id.rot.content.item.RadiationWand
 import dev.doctorm4id.rot.content.item.VineWand
+import net.minecraft.core.Holder
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.tags.TagKey
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.FenceBlock
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.SlabBlock
@@ -31,6 +36,7 @@ import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.material.PushReaction
 
 object ModContent : M4idAutoRegistrar {
 
@@ -42,7 +48,7 @@ object ModContent : M4idAutoRegistrar {
 
 	val VINW_WAND_ITEM by "vine_wand" forItem { VineWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
-
+	val RADIATION_WAND_ITEM by "radiation_wand" forItem { RadiationWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
 
 	val BLOOMING_CYST_BLOCK by "blooming_cyst" forBlock { BloomingCystBlock(BlockBehaviour.Properties.of()
@@ -54,10 +60,26 @@ object ModContent : M4idAutoRegistrar {
 	) }
 	val BLOOMING_CYST_ITEM by "blooming_cyst" forItem { BlockItem(BLOOMING_CYST_BLOCK, Item.Properties() ) }
 
+	val RADIATION_GAS by "radiation_gas" forBlock { RadiationGasBlock(BlockBehaviour.Properties.of()
+		.sound(SoundType.HONEY_BLOCK)
+		.mapColor(MapColor.COLOR_BLACK)
+		.pushReaction(PushReaction.DESTROY)
+		.strength(-1.0F, 3600000.0F)
+		.forceSolidOn()
+		.noCollission()
+		.noOcclusion()
+		.isRedstoneConductor(Blocks::never)
+		.isSuffocating(Blocks::never)
+		.isViewBlocking(Blocks::never)
+		.randomTicks()
+	) }
+	val RADIATION_GAS_ITEM by "radiation_gas" forItem { BlockItem(RADIATION_GAS, Item.Properties() ) }
+
 	val ROTTED_BLOCK by "rotted_block" forBlock { Block(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
 		.mapColor(MapColor.COLOR_BLACK)
 		.strength(1.5f)
+		.randomTicks()
 	) }
 	val ROTTED_BLOCK_ITEM by "rotted_block" forItem { BlockItem(ROTTED_BLOCK, Item.Properties() ) }
 
@@ -73,20 +95,36 @@ object ModContent : M4idAutoRegistrar {
 	val ROTTED_FENCE by "rotted_fence" forBlock { FenceBlock(ROTTED_BLOCK.copyBlockProperties()) }
 	val ROTTED_FENCE_ITEM by "rotted_fence" forItem { BlockItem(ROTTED_FENCE, Item.Properties()) }
 
-	val ROTTED_LEAVES by "rotted_leaves" forBlock { LeavesBlock(ROTTED_BLOCK.copyBlockProperties().noOcclusion().strength(0.2f)) }
+	val ROTTED_LEAVES by "rotted_leaves" forBlock { LeavesBlock(ROTTED_BLOCK.copyBlockProperties()
+		.noOcclusion()
+		.strength(0.2f)
+	) }
 	val ROTTED_LEAVES_ITEM by "rotted_leaves" forItem { BlockItem(ROTTED_LEAVES, Item.Properties()) }
 
-	val ROTTED_GRASS by "rotted_grass" forBlock { RottedFloraBlock(ROTTED_BLOCK.copyBlockProperties().noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).instabreak()) }
+	val ROTTED_GRASS by "rotted_grass" forBlock { RottedFloraBlock(ROTTED_BLOCK.copyBlockProperties()
+		.noCollission()
+		.offsetType(BlockBehaviour.OffsetType.XYZ)
+		.instabreak()
+		.randomTicks()
+	) }
 	val ROTTED_GRASS_ITEM by "rotted_grass" forItem { BlockItem(ROTTED_GRASS, Item.Properties()) }
 
 	val NULL_CYAN by "null_cyan" forBlock { Block(BlockBehaviour.Properties.of() ) }
 
 	val NULL_PINK by "null_pink" forBlock { Block(BlockBehaviour.Properties.of() ) }
 
-	val ROTTED_VEIN by "rotted_vein" forBlock { RotVeinBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.SCULK_VEIN) ) }
-	val ROTTED_VEIN_ITEM by "rotte_vein" forItem { BlockItem(ROTTED_VEIN, Item.Properties()) }
+	val ROTTED_VEIN by "rotted_vein" forBlock { RotVeinBlock(BlockBehaviour.Properties.of()
+		.noCollission()
+		.instabreak()
+		.sound(SoundType.SCULK_VEIN)
+		.randomTicks()
+	) }
+	val ROTTED_VEIN_ITEM by "rotted_vein" forItem { BlockItem(ROTTED_VEIN, Item.Properties()) }
 
 
+	val RADIATION_EFFECT by "radiation" forEffect { RadiationEffect() }
+	val RADIATION_HOLDER: Holder<MobEffect>
+		get() = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(RADIATION_EFFECT)
 
 
 	val ROT_TAB = M4idRegistrar.register(
@@ -101,6 +139,8 @@ object ModContent : M4idAutoRegistrar {
 					output.accept(CURSOR_WAND_ITEM)
 					output.accept(INFEST_WAND_ITEM)
 					output.accept(CHUNK_WAND_ITEM)
+					output.accept(VINW_WAND_ITEM)
+					output.accept(RADIATION_WAND_ITEM)
 
 					output.accept(BLOOMING_CYST_ITEM)
 					output.accept(ROTTED_BLOCK_ITEM)
@@ -111,6 +151,8 @@ object ModContent : M4idAutoRegistrar {
 					output.accept(ROTTED_LEAVES_ITEM)
 					output.accept(ROTTED_GRASS_ITEM)
 					output.accept(ROTTED_VEIN_ITEM)
+
+					output.accept(RADIATION_GAS_ITEM)
 				}
 				.build()
 		}

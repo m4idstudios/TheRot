@@ -11,4 +11,5 @@ object TheRotConfig {
 	fun init() {
 		file.save()
 	}
+
 }

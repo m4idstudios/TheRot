@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "rot:block/radiation_gas"
+    }
+  }
+}

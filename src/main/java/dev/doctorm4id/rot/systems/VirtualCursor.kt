@@ -68,7 +68,6 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 	private fun hasExpired(): Boolean {
 		return (getWorld().gameTime - creationTime) > M4id.Tick.convertMinutesToTicks(1)
 	}
-	//
 
 	override fun tick() {
 		if (hasExpired()) {

@@ -11,14 +11,14 @@ class ExampleEventHandler {
 		//? if > 1.20.1 {
 		// MinecraftServer.pvp is private... only here to test ATs/AWs
 		//? if < 26.1.2
-		val pvp = Objects.requireNonNull<MinecraftServer>(player.getServer()).pvp
+		//val pvp = Objects.requireNonNull<MinecraftServer>(player.getServer()).pvp
 		//? if >= 26.1.2
 		//boolean pvp = Objects.requireNonNull(player.level()).isPvpAllowed();
-		if (pvp) {
+/*		if (pvp) {
 			TheRot.LOGGER.info("{} took damage. PVP is allowed.", player.displayName)
 		} else {
 			TheRot.LOGGER.info("{} took damage. PVP is disallowed.", player.displayName)
-		}
+		}*/
 		//?}
 	}
 }

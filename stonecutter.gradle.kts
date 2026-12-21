@@ -8,8 +8,7 @@ plugins {
 	alias(libs.plugins.jsonlang.postprocess).apply(false)
 	alias(libs.plugins.mod.publish.plugin).apply(false)
 	alias(libs.plugins.kotlin.jvm).apply(false)
-	alias(libs.plugins.devtools.ksp).apply(false)
-	alias(libs.plugins.fletching.table).apply(false)
+	alias(libs.plugins.kotlin.serialization).apply(false)
 	alias(libs.plugins.legacyforge.moddev).apply(false)
 }
 
@@ -22,10 +21,32 @@ stonecutter parameters {
 	swaps["mod_name"] = "\"${properties.get<String>("mod.name")}\";"
 	swaps["mod_group"] = "\"${properties.get<String>("mod.group")}\";"
 	swaps["minecraft"] = "\"${current.version}\";"
-	constants["release"] = properties.get<String>("mod.id") != "modtemplate"
+	constants["release"] = properties.get<String>("mod.id") != "example"
+
+	replacements {
+		string(current.parsed >= "1.21.11") {
+			replace("ResourceLocation", "Identifier")
+		}
+
+		string(current.parsed >= "26.1") {
+			replace("accessWidener v2 named", "accessWidener v2 official")
+		}
+	}
 }
 
 for (version in stonecutter.versions.map { it.version }.distinct()) tasks.register("publish$version") {
 	group = "publishing"
 	dependsOn(stonecutter.tasks.named("publishMods") { metadata.version == version })
 }
+
+tasks.register("publishM4idToMavenLocal") {
+	group = "publishing"
+	description = "Should publish like 1.20.1-fabric, 1.20.1-neoforge."
+
+	dependsOn(
+		stonecutter.versions.map { node ->
+			project(":${node.project}").tasks.named("publishToMavenLocal")
+		}
+	)
+}
+

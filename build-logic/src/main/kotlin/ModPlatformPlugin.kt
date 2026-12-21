@@ -1,6 +1,7 @@
 @file:Suppress("unused", "DuplicatedCode")
 
-import dev.kikugie.fletching_table.extension.FletchingTableExtension
+import dev.kikugie.fletching_table.FTBaseExtension
+import dev.kikugie.fletching_table.FTMixinExtension
 import dev.kikugie.stonecutter.StonecutterExperimentalAPI
 import dev.kikugie.stonecutter.build.StonecutterBuildExtension
 import org.gradle.api.DefaultTask
@@ -81,7 +82,7 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 			}
 		}
 
-		listOf("org.jetbrains.kotlin.jvm", "com.google.devtools.ksp", "dev.kikugie.fletching-table").forEach {
+		listOf("org.jetbrains.kotlin.jvm", "com.google.devtools.ksp", "dev.kikugie.fletching-table", "org.jetbrains.kotlin.plugin.serialization",).forEach {
 			apply(
 				plugin = it
 			)
@@ -176,9 +177,12 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 	}
 
 	private fun Project.configureFletchingTable(ctx: Context) {
-		extensions.configure<FletchingTableExtension> {
-			mixins.create("main") { mixin("default", "${ctx.modId}.mixins.json") }
-			j52j.register("main") { extension("json", "**/*.json5") }
+		extensions.configure<FTBaseExtension>("fletchingTable") {
+			extensions.configure<FTMixinExtension>("mixins") {
+				configure("main") {
+					mixin("${ctx.modId}.mixins.json")
+				}
+			}
 		}
 	}
 
