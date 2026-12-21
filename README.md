@@ -1,6 +1,7 @@
 <div align="center">
 
 <a href="https://modrinth.com/mod/rot"><img src="https://cdn.modrinth.com/data/cached_images/f1698416c9df561321f50707e18b01fa1906cb10.png"></a>
+TODO: Update branding. (hi)
 
 <div align="center">
 <a href="https://modrinth.com/mod/fabric-api"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/requires/fabric-api_64h.png">
@@ -22,18 +23,6 @@
 Early Looks/Peaks Downloads Available In Discord.
 
 </div>
-
-# ! Important Notice !
-Due to recent post and actions that Videocult said and did, I no longer want to associate with anything rainworld related anymore.
-Of what Videocult has said in this [**post**](https://fxtwitter.com/VideocultMedia/status/2130109765661421727 
-) and there reaction to use of AI.
-
-**What does this mean for The Rot?**
-
-Everything relating to rainworld will be taken out, and will most likely redesign the mod's art. To be no longer rainworld's rot.
-This includes everything in the future as well, the mod will now be it's own thing.
-
-Hope you understand this decision.
 
 # Creator Note
 - **The Rot does NOT begin spreading on its own.** This is why the mod is currently in **Alpha**. To start an infection, enter Creative Mode and right-click a block using the **Cursor Wand**.
