@@ -1,7 +1,3 @@
-<img width="982" height="273" alt="contribute" src="https://github.com/user-attachments/assets/c8cc0458-25c1-4c6a-bf5b-e36e7ea0e07e" />
-
----
-
 Thank you for considering contributing to The Rot!
 
 Below are some guidelines to help you get started.
