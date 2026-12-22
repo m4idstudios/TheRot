@@ -19,21 +19,7 @@
 <a href="https://www.curseforge.com/minecraft/mc-mods/rot"><img alt="curseforge" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/curseforge_46h.png"></a>
 </div>
 
-Early Looks/Peaks Downloads Available In Discord.
-
 </div>
-
-# ! Important Notice !
-Due to recent post and actions that Videocult said and did, I no longer want to associate with anything rainworld related anymore.
-Of what Videocult has said in this [**post**](https://fxtwitter.com/VideocultMedia/status/2130109765661421727 
-) and there reaction to use of AI.
-
-**What does this mean for The Rot?**
-
-Everything relating to rainworld will be taken out, and will most likely redesign the mod's art. To be no longer rainworld's rot.
-This includes everything in the future as well, the mod will now be it's own thing.
-
-Hope you understand this decision.
 
 # Creator Note
 - **The Rot does NOT begin spreading on its own.** This is why the mod is currently in **Alpha**. To start an infection, enter Creative Mode and right-click a block using the **Cursor Wand**.
