@@ -1,5 +1,6 @@
 package dev.doctorm4id.rot.content.item
 
+import dev.doctorm4id.rot.systems.radiation.RadLevel
 import dev.doctorm4id.rot.systems.radiation.RadiationSystem
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -43,7 +44,16 @@ class RadiationWand(properties : Properties) : Item(properties) {
 
 	override fun inventoryTick(itemStack: ItemStack, level: Level, entity: Entity, i: Int, bl: Boolean) {
 		if (!level.isClientSide && entity is Player) {
-			entity.displayClientMessage(Component.literal(RadiationSystem.levelAt(level as ServerLevel, entity.blockPosition()).toString()), true)
+			val radLvl = RadiationSystem.levelAt(level as ServerLevel, entity.blockPosition())
+			val levelGrade = if (radLvl >= RadLevel.HOTSPOT) "Hotspot"
+			else if (radLvl >= RadLevel.HIGH) "High"
+			else if (radLvl >= RadLevel.MODERATE) "Moderate"
+			else if (radLvl >= RadLevel.LOW) "Low"
+			else if (radLvl >= RadLevel.CLEAN) "Clean"
+			else "Err wat."
+
+			entity.displayClientMessage(Component.literal(RadiationSystem.levelAt(level as ServerLevel, entity.blockPosition()).toString() + " | " + levelGrade + " Radiation Level"), true)
+
 		}
 	}
 }
