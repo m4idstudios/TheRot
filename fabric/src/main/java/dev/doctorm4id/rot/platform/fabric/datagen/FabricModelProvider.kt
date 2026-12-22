@@ -28,7 +28,7 @@ class FabricModelProvider(output: FabricDataOutput) : FabricModelProvider(output
 		itemModelGenerator?.generateFlatItem(ModContent.CHUNK_WAND_ITEM, ModelTemplates.FLAT_ITEM)
 		itemModelGenerator?.generateFlatItem(ModContent.INFEST_WAND_ITEM, ModelTemplates.FLAT_ITEM)
 		itemModelGenerator?.generateFlatItem(ModContent.VINW_WAND_ITEM, ModelTemplates.FLAT_ITEM)
-		itemModelGenerator?.generateFlatItem(ModContent.RADIATION_WAND_ITEM, ModelTemplates.FLAT_ITEM)
+		itemModelGenerator?.generateFlatItem(ModContent.ROTIFICATION_WAND_ITEM, ModelTemplates.FLAT_ITEM)
 	}
 
 	override fun getName(): String {

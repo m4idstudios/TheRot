@@ -13,7 +13,7 @@ import dev.doctorm4id.rot.content.effect.RadiationEffect
 import dev.doctorm4id.rot.content.item.ChunkWand
 import dev.doctorm4id.rot.content.item.CursorWand
 import dev.doctorm4id.rot.content.item.InfestWand
-import dev.doctorm4id.rot.content.item.RadiationWand
+import dev.doctorm4id.rot.content.item.RotificationWand
 import dev.doctorm4id.rot.content.item.VineWand
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.BuiltInRegistries
@@ -27,7 +27,6 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.FenceBlock
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.SlabBlock
@@ -48,7 +47,7 @@ object ModContent : M4idAutoRegistrar {
 
 	val VINW_WAND_ITEM by "vine_wand" forItem { VineWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
-	val RADIATION_WAND_ITEM by "radiation_wand" forItem { RadiationWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
+	val ROTIFICATION_WAND_ITEM by "rotification_wand" forItem { RotificationWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
 
 	val BLOOMING_CYST_BLOCK by "blooming_cyst" forBlock { BloomingCystBlock(BlockBehaviour.Properties.of()
@@ -137,7 +136,7 @@ object ModContent : M4idAutoRegistrar {
 					output.accept(INFEST_WAND_ITEM)
 					output.accept(CHUNK_WAND_ITEM)
 					output.accept(VINW_WAND_ITEM)
-					output.accept(RADIATION_WAND_ITEM)
+					output.accept(ROTIFICATION_WAND_ITEM)
 
 					output.accept(BLOOMING_CYST_ITEM)
 					output.accept(ROTTED_BLOCK_ITEM)

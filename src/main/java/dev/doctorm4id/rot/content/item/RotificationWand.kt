@@ -1,5 +1,6 @@
 package dev.doctorm4id.rot.content.item
 
+import dev.doctorm4id.m4id.text.textLiteral
 import dev.doctorm4id.rot.systems.radiation.RadLevel
 import dev.doctorm4id.rot.systems.radiation.RadiationSystem
 import net.minecraft.core.BlockPos
@@ -14,7 +15,7 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.Level
 
-class RadiationWand(properties : Properties) : Item(properties) {
+class RotificationWand(properties : Properties) : Item(properties) {
 	override fun useOn(ctx: UseOnContext): InteractionResult {
 		val level = ctx.level
 		if (level is ServerLevel) {
@@ -52,7 +53,11 @@ class RadiationWand(properties : Properties) : Item(properties) {
 			else if (radLvl >= RadLevel.CLEAN) "Clean"
 			else "Err wat."
 
-			entity.displayClientMessage(Component.literal(RadiationSystem.levelAt(level as ServerLevel, entity.blockPosition()).toString() + " | " + levelGrade + " Radiation Level"), true)
+			val message = textLiteral("[ $radLvl ]") {
+				addLiteral(" $levelGrade Rotification Level")
+			}
+
+			entity.displayClientMessage(message, true)
 
 		}
 	}
