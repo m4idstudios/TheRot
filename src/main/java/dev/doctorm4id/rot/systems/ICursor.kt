@@ -5,7 +5,6 @@ import net.minecraft.world.level.Level
 import java.util.UUID
 
 interface ICursor {
-
 	fun tick()
 
 	fun getID(): UUID

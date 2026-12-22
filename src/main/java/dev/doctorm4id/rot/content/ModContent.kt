@@ -68,9 +68,6 @@ object ModContent : M4idAutoRegistrar {
 		.forceSolidOn()
 		.noCollission()
 		.noOcclusion()
-		.isRedstoneConductor(Blocks::never)
-		.isSuffocating(Blocks::never)
-		.isViewBlocking(Blocks::never)
 		.randomTicks()
 	) }
 	val RADIATION_GAS_ITEM by "radiation_gas" forItem { BlockItem(RADIATION_GAS, Item.Properties() ) }

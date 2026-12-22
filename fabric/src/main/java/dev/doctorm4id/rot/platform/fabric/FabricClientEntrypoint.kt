@@ -16,6 +16,7 @@ class FabricClientEntrypoint : ClientModInitializer {
 			RenderType.cutout()
 		)
 
+		//"render_type": "minecraft:translucent",
 		BlockRenderLayerMap.INSTANCE.putBlock(
 			ModContent.RADIATION_GAS,
 			RenderType.translucent()

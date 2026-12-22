@@ -173,7 +173,7 @@ object RadiationSystem {
 
 		diffuse(field, cell, lvl, now)
 		if (lvl >= RadLevel.MODERATE) infection(level, cell, lvl)
-		if (lvl >= RadLevel.HIGH) infectionGAS(level, cell, lvl)
+		//if (lvl >= RadLevel.HIGH) infectionGAS(level, cell, lvl)
 		if (lvl >= RadLevel.MODERATE) trySpawnCursor(level, cell, lvl)
 	}
 

@@ -2,13 +2,9 @@ package dev.doctorm4id.rot
 
 import com.mojang.brigadier.CommandDispatcher
 import com.mojang.brigadier.context.CommandContext
-import dev.doctorm4id.m4id.M4id
 import dev.doctorm4id.m4id.command.addCommand
-import dev.doctorm4id.m4id.command.m4idServerCommand
-import dev.doctorm4id.m4id.text.sendMessage
 import dev.doctorm4id.rot.systems.radiation.RadiationMsg
 import dev.doctorm4id.rot.systems.radiation.RadiationSystem
-import net.fabricmc.fabric.api.client.screen.v1.Screens.getClient
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands

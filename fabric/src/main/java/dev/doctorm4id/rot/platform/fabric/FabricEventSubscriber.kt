@@ -1,7 +1,6 @@
 package dev.doctorm4id.rot.platform.fabric
 
 import dev.doctorm4id.rot.TheRotCommands
-import dev.doctorm4id.rot.event.ExampleEventHandler
 import dev.doctorm4id.rot.systems.CursorManager
 import dev.doctorm4id.rot.systems.InfestationSystem
 import dev.doctorm4id.rot.systems.radiation.RadiationSystem

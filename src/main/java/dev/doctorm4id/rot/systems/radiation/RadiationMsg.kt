@@ -19,7 +19,7 @@ object RadiationClient {
 	private var lastNanos = 0L
 
 	fun onLevel(level: Float) {
-		target = (level / 75f).coerceIn(0f, 1.08f)
+		target = (level / 75f).coerceIn(0f, 1.045f)
 	}
 
 	fun strength(): Float {
