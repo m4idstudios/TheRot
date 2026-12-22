@@ -50,4 +50,13 @@ class VirtualSurfaceInfectorCursor(level: ServerLevel) : VirtualCursor(level) {
 
 		return willInfest
 	}
+
+	private var tickCounter = 0
+
+	override fun tick() {
+		if (++tickCounter < 5) return
+		tickCounter = 0
+
+		super.tick()
+	}
 }

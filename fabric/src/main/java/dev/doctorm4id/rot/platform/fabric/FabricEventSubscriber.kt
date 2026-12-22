@@ -19,11 +19,8 @@ class FabricEventSubscriber {
 			CursorManager.clear()
 		}
 
-		ServerTickEvents.START_SERVER_TICK.register(ServerTickEvents.StartTick { server ->
-			CursorManager.tick()
-        })
-
 		ServerTickEvents.END_WORLD_TICK.register { level ->
+			CursorManager.tick()
 			RadiationSystem.tick(level)
 		}
 
