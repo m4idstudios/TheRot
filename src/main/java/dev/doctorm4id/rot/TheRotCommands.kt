@@ -5,8 +5,10 @@ import com.mojang.brigadier.context.CommandContext
 import dev.doctorm4id.m4id.M4id
 import dev.doctorm4id.m4id.command.addCommand
 import dev.doctorm4id.m4id.command.m4idServerCommand
+import dev.doctorm4id.m4id.text.sendMessage
 import dev.doctorm4id.rot.systems.radiation.RadiationMsg
 import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import net.fabricmc.fabric.api.client.screen.v1.Screens.getClient
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
@@ -20,15 +22,22 @@ object TheRotCommands {
 			requires { it.hasPermission(2) }
 
 			"radiation" {
-				"getLocalLevel" runs {
-					getLocalRadiation(this)
+				"cell" {
+					"getRadLvl" runs {
+						getLocalRadiation(this)
+					}
 				}
-			}
 
-			"fog" {
-				"0f"  runs { RadiationMsg(0f).sendToClient(source.playerOrException) }
-				"50f" runs { RadiationMsg(50f).sendToClient(source.playerOrException) }
-				"100f" runs { RadiationMsg(100f).sendToClient(source.playerOrException) }
+				"client" {
+					"setRadLvl" {
+						argFloat("radLvl") { radLvl ->
+							this runs {
+								RadiationMsg(radLvl()).sendToClient(source.playerOrException)
+								source.playerOrException.sendSystemMessage(Component.literal("Set Client Radiation Level To " + radLvl()))
+							}
+						}
+					}
+				}
 			}
 		}
 	}
