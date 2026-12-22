@@ -10,8 +10,6 @@
 [![Available on - MODRINTH](https://img.shields.io/badge/Available_on-MODRINTH-00AF5C?style=for-the-badge&logo=modrinth)](https://modrinth.com/mod/rot)
 [![Available on - CURSEFORGE](https://img.shields.io/badge/Available_on-CURSEFORGE-F16436?style=for-the-badge&logo=curseforge)](https://modrinth.com/mod/rot)
 
-I didn't update the rot mod yet, but gonna update branding in the mean time. :3
-
 </div>
 
 # Creator Note
