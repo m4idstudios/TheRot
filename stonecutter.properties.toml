@@ -22,7 +22,7 @@ name = "DoctorM4id"
 url = "https://github.com/doctorm4id"
 
 [fabric]
-deps.fabric-loader = "0.19.2"
+deps.fabric-loader = "0.20.1"
 
 [fabric."1.20.1"]
 deps.minecraft = "1.20.1"
@@ -32,13 +32,13 @@ deps.m4id = ""
 
 [fabric."1.21.1"]
 deps.minecraft = "1.21.1"
-deps.fabric-api = "0.116.17+1.21.1"
+deps.fabric-api = "0.116.19+1.21.1"
 deps.modmenu = "11.0.4"
 deps.m4id = "0.1.0-alpha.8"
 
 [fabric."26.1.2"]
 deps.minecraft = "26.1.2"
-deps.fabric-api = "0.155.3+26.1.2"
+deps.fabric-api = "0.116.19+1.21.1"
 deps.modmenu = "18.0.2"
 deps.m4id = ""
 
