@@ -12,14 +12,14 @@ data class RadiationMsg(val level: Float) : M4idMsg() {
 }
 
 object RadiationClient {
-	private const val TAU_SECONDS = 0.8f
+	private const val TAU_SECONDS = 1.2f
 
 	private var target = 0f
 	private var current = 0f
 	private var lastNanos = 0L
 
 	fun onLevel(level: Float) {
-		target = (level / 85).coerceIn(0f, 1.015f)
+		target = (level / 75f).coerceIn(0f, 1.08f)
 	}
 
 	fun strength(): Float {

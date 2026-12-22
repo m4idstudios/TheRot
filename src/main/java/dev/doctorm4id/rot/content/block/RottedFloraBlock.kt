@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.VoxelShape
 
 class RottedFloraBlock(properties : Properties) : BushBlock(properties), Rotted {
 	protected val SHAPE: VoxelShape? = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0)
-	override val radiationAmount: Float = 0.5F
+	override val radiationAmount: Float = 0.2F
 
     override fun mayPlaceOn(blockState: BlockState, blockGetter: BlockGetter, blockPos: BlockPos): Boolean {
 		return blockState.`is`(ModContent.ROTTED_BLOCK)

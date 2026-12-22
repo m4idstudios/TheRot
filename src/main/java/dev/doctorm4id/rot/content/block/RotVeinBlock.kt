@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.SurfaceRules.state
 
 class RotVeinBlock(properties: Properties) : SculkVeinBlock(properties), Rotted {
-	override val radiationAmount: Float = 1.25F
+	override val radiationAmount: Float = .4F
 
 	override fun randomTick(
 		state: BlockState,

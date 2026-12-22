@@ -11,7 +11,7 @@ import kotlin.random.Random
 
 class BloomingCystBlock(properties: Properties) : Block(properties), Rotted {
 
-	override val radiationAmount: Float = 4.0f
+	override val radiationAmount: Float = 2.0f
 
 	override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
 		super.randomTick(state, level, pos, random)

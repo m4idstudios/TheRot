@@ -1,6 +1,5 @@
 package dev.doctorm4id.rot.systems.radiation
 
-import dev.doctorm4id.m4id.ext.adjacentNeighbors
 import dev.doctorm4id.m4id.ext.isNotSolid
 import dev.doctorm4id.rot.content.ModContent
 import dev.doctorm4id.rot.systems.CursorManager
@@ -11,23 +10,21 @@ import it.unimi.dsi.fastutil.longs.LongOpenHashSet
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.particles.DustParticleOptions
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.effect.MobEffectInstance
-import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.level.saveddata.SavedData
-import org.joml.Vector3f
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.sqrt
 
 object RadLevel {
-	const val LOW = 10f
-	const val MEDIUM = 40f
-	const val HIGH = 100f
+	const val CLEAN = 0.0f
+	const val LOW = 1f
+	const val MODERATE = 10f
+	const val HIGH = 35f
+	const val HOTSPOT = 75f
 }
 
 class RadiationField : SavedData() {
@@ -100,7 +97,7 @@ object RadiationSystem {
 
 	private const val PASS_INTERVAL = 20L
 	private const val MAX_CELLS_PER_PASS = 128
-	private const val DIFFUSE_SHARE = 0.25f
+	private const val DIFFUSE_SHARE = 0.05f
 	private const val MAX_CURSORS = 1128
 
 	fun addAt(level: ServerLevel, pos: BlockPos, amount: Float) {
@@ -175,9 +172,9 @@ object RadiationSystem {
 		}
 
 		diffuse(field, cell, lvl, now)
-		if (lvl >= RadLevel.MEDIUM) infection(level, cell, lvl)
-		if (lvl >= RadLevel.LOW) infectionGAS(level, cell, lvl)
-		if (lvl >= RadLevel.HIGH) trySpawnCursor(level, cell, lvl)
+		if (lvl >= RadLevel.MODERATE) infection(level, cell, lvl)
+		if (lvl >= RadLevel.HIGH) infectionGAS(level, cell, lvl)
+		if (lvl >= RadLevel.MODERATE) trySpawnCursor(level, cell, lvl)
 	}
 
 	private fun diffuse(field: RadiationField, cell: Long, lvl: Float, now: Long) {
@@ -279,9 +276,9 @@ object RadiationSystem {
 			if (lvl < RadLevel.LOW) lastSent.remove(player.uuid) else lastSent[player.uuid] = lvl
 		}
 
-		if (lvl >= RadLevel.LOW) {
+		if (lvl >= RadLevel.MODERATE) {
 			val amplifier = if (lvl >= RadLevel.HIGH) 1 else 0
-			player.addEffect(MobEffectInstance(MobEffects.WITHER, 60, amplifier))
+			//player.addEffect(MobEffectInstance(MobEffects.WITHER, 60, amplifier))
 		}
 	}
 }
