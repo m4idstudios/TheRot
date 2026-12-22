@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState
 
 interface Rotted {
 	val radiationAmount: Float
-		get() = 2.0F
+		get() = 0.5F
 
 	fun tickRadiation(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
 		RadiationSystem.addAt(level, pos, radiationAmount)

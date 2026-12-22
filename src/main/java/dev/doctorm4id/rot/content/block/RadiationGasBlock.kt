@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState
 
 class RadiationGasBlock(properties: BlockBehaviour.Properties) : Block(properties), Rotted {
 
-	override val radiationAmount: Float = 1.5f
+	override val radiationAmount: Float = 0.25f
 
 	override fun entityInside(blockState: BlockState, level: Level, blockPos: BlockPos, entity: Entity) {
 		super.entityInside(blockState, level, blockPos, entity)

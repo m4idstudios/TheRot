@@ -20,7 +20,7 @@ class VirtualVinesCursor(level: ServerLevel) : VirtualCursor(level) {
 	private var direction = randomDirection()
 	private var pendingStep: Vec3? = null
 	private var blocksInSegment = 0
-	private var blocksUntilTurn = random.nextInt(2) + 10
+	private var blocksUntilTurn = random.nextInt(2) + 15
 
 	private data class Candidate(
 		val pos: BlockPos,
@@ -126,7 +126,7 @@ class VirtualVinesCursor(level: ServerLevel) : VirtualCursor(level) {
 			.normalize()
 
 		blocksInSegment = 0
-		blocksUntilTurn = random.nextInt(2) + 10
+		blocksUntilTurn = random.nextInt(2) + 15
 	}
 
 	override fun isTarget(level: Level, pos: BlockPos): Boolean {
