@@ -1,17 +1,17 @@
-package dev.doctorm4id.rot.systems.radiation
+package dev.doctorm4id.rot.systems.rotification
 
 import dev.doctorm4id.m4id.message.M4idMsg
 import kotlinx.serialization.Serializable
 import kotlin.math.exp
 
 @Serializable
-data class RadiationMsg(val level: Float) : M4idMsg() {
+data class RotificationMsg(val level: Float) : M4idMsg() {
 	override fun onClientReceived() {
-		RadiationClient.onLevel(level)
+		RotificationClient.onLevel(level)
 	}
 }
 
-object RadiationClient {
+object RotificationClient {
 	private const val TAU_SECONDS = 1.2f
 
 	private var target = 0f
@@ -19,7 +19,7 @@ object RadiationClient {
 	private var lastNanos = 0L
 
 	fun onLevel(level: Float) {
-		target = (level / 75f).coerceIn(0f, 1.045f)
+		target = (level / 75f).coerceIn(0f, 1.1f)
 	}
 
 	fun strength(): Float {

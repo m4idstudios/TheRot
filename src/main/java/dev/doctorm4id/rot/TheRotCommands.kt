@@ -3,8 +3,8 @@ package dev.doctorm4id.rot
 import com.mojang.brigadier.CommandDispatcher
 import com.mojang.brigadier.context.CommandContext
 import dev.doctorm4id.m4id.command.addCommand
-import dev.doctorm4id.rot.systems.radiation.RadiationMsg
-import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import dev.doctorm4id.rot.systems.rotification.RotificationMsg
+import dev.doctorm4id.rot.systems.rotification.RadiationSystem
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
@@ -28,7 +28,7 @@ object TheRotCommands {
 					"setRadLvl" {
 						argFloat("radLvl") { radLvl ->
 							this runs {
-								RadiationMsg(radLvl()).sendToClient(source.playerOrException)
+								RotificationMsg(radLvl()).sendToClient(source.playerOrException)
 								source.playerOrException.sendSystemMessage(Component.literal("Set Client Radiation Level To " + radLvl()))
 							}
 						}

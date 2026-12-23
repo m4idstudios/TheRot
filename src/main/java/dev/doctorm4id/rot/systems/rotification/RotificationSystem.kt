@@ -1,4 +1,4 @@
-package dev.doctorm4id.rot.systems.radiation
+package dev.doctorm4id.rot.systems.rotification
 
 import dev.doctorm4id.m4id.ext.isNotSolid
 import dev.doctorm4id.rot.content.ModContent
@@ -14,12 +14,13 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.saveddata.SavedData
+import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.sqrt
 
-object RadLevel {
+object RotLevel {
 	const val CLEAN = 0.0f
 	const val LOW = 1f
 	const val MODERATE = 10f
@@ -27,7 +28,7 @@ object RadLevel {
 	const val HOTSPOT = 75f
 }
 
-class RadiationField : SavedData() {
+class RotificationField : SavedData() {
 
 	private val levels = Long2FloatOpenHashMap()
 	private val stamps = Long2LongOpenHashMap()
@@ -48,7 +49,7 @@ class RadiationField : SavedData() {
 		} else {
 			levels.put(cell, value)
 			stamps.put(cell, now)
-			if (value >= RadLevel.LOW) active.add(cell) else active.remove(cell)
+			if (value >= RotLevel.LOW) active.add(cell) else active.remove(cell)
 		}
 		setDirty()
 	}
@@ -72,8 +73,8 @@ class RadiationField : SavedData() {
 
 		fun cellOf(pos: BlockPos): Long = BlockPos.asLong(pos.x shr 3, pos.y shr 3, pos.z shr 3)
 
-		private fun load(tag: CompoundTag, registries: HolderLookup.Provider): RadiationField {
-			val field = RadiationField()
+		private fun load(tag: CompoundTag, registries: HolderLookup.Provider): RotificationField {
+			val field = RotificationField()
 			val keys = tag.getLongArray("cells")
 			val values = tag.getIntArray("levels")
 			val times = tag.getLongArray("stamps")
@@ -81,34 +82,33 @@ class RadiationField : SavedData() {
 				val v = Float.fromBits(values[i])
 				field.levels.put(keys[i], v)
 				field.stamps.put(keys[i], times[i])
-				if (v >= RadLevel.LOW) field.active.add(keys[i])
+				if (v >= RotLevel.LOW) field.active.add(keys[i])
 			}
 			return field
 		}
 
-		private val FACTORY = Factory(::RadiationField, ::load, null)
+		private val FACTORY = Factory(::RotificationField, ::load, null)
 
-		fun get(level: ServerLevel): RadiationField =
+		fun get(level: ServerLevel): RotificationField =
 			level.dataStorage.computeIfAbsent(FACTORY, "rot_radiation")
 	}
 }
 
 object RadiationSystem {
-
 	private const val PASS_INTERVAL = 20L
 	private const val MAX_CELLS_PER_PASS = 128
 	private const val DIFFUSE_SHARE = 0.05f
 	private const val MAX_CURSORS = 1128
 
 	fun addAt(level: ServerLevel, pos: BlockPos, amount: Float) {
-		RadiationField.get(level).add(RadiationField.cellOf(pos), amount, level.gameTime)
+		RotificationField.get(level).add(RotificationField.cellOf(pos), amount, level.gameTime)
 	}
 
 	fun levelAt(level: ServerLevel, pos: BlockPos): Float =
-		RadiationField.get(level).levelAt(RadiationField.cellOf(pos), level.gameTime)
+		RotificationField.get(level).levelAt(RotificationField.cellOf(pos), level.gameTime)
 
 	fun addSphere(level: ServerLevel, center: BlockPos, radius: Int, amount: Float) {
-		val field = RadiationField.get(level)
+		val field = RotificationField.get(level)
 		val now = level.gameTime
 		val reach = (radius + 6).toDouble()
 		for (cx in ((center.x - radius) shr 3)..((center.x + radius) shr 3)) {
@@ -127,8 +127,8 @@ object RadiationSystem {
 	}
 
 	fun cleanse(level: ServerLevel, pos: BlockPos, amount: Float) {
-		val field = RadiationField.get(level)
-		val cell = RadiationField.cellOf(pos)
+		val field = RotificationField.get(level)
+		val cell = RotificationField.cellOf(pos)
 		val now = level.gameTime
 		field.setLevel(cell, field.levelAt(cell, now) - amount, now)
 	}
@@ -137,7 +137,7 @@ object RadiationSystem {
 		val now = level.gameTime
 		if (now % PASS_INTERVAL != 0L) return
 
-		val field = RadiationField.get(level)
+		val field = RotificationField.get(level)
 
 		val cells = field.active.toLongArray()
 		if (cells.isNotEmpty()) {
@@ -164,20 +164,20 @@ object RadiationSystem {
 		for (player in level.players()) applyToPlayer(player, field, now)
 	}
 
-	private fun processCell(level: ServerLevel, field: RadiationField, cell: Long, now: Long) {
+	private fun processCell(level: ServerLevel, field: RotificationField, cell: Long, now: Long) {
 		val lvl = field.levelAt(cell, now)
-		if (lvl < RadLevel.LOW) {
+		if (lvl < RotLevel.LOW) {
 			field.setLevel(cell, lvl, now)
 			return
 		}
 
 		diffuse(field, cell, lvl, now)
-		if (lvl >= RadLevel.MODERATE) infection(level, cell, lvl)
+		if (lvl >= RotLevel.MODERATE) infection(level, cell, lvl)
 		//if (lvl >= RadLevel.HIGH) infectionGAS(level, cell, lvl)
-		if (lvl >= RadLevel.MODERATE) trySpawnCursor(level, cell, lvl)
+		if (lvl >= RotLevel.MODERATE) trySpawnCursor(level, cell, lvl)
 	}
 
-	private fun diffuse(field: RadiationField, cell: Long, lvl: Float, now: Long) {
+	private fun diffuse(field: RotificationField, cell: Long, lvl: Float, now: Long) {
 		val out = lvl * DIFFUSE_SHARE
 		val each = out / 6f
 		val x = BlockPos.getX(cell)
@@ -246,7 +246,7 @@ object RadiationSystem {
 	private fun trySpawnCursor(level: ServerLevel, cell: Long, lvl: Float) {
 		if (CursorManager.list.size >= MAX_CURSORS) return
 
-		val chance = (lvl / RadLevel.HIGH).coerceIn(0.1f, 1f) * 0.25f
+		val chance = (lvl / RotLevel.HIGH).coerceIn(0.1f, 1f) * 0.25f
 		if (level.random.nextFloat() > chance) return
 
 		val x = (BlockPos.getX(cell) shl 3) + level.random.nextInt(8)
@@ -265,19 +265,19 @@ object RadiationSystem {
 		}
 	}
 
-	private val lastSent = HashMap<java.util.UUID, Float>()
+	private val lastSent = HashMap<UUID, Float>()
 
-	private fun applyToPlayer(player: ServerPlayer, field: RadiationField, now: Long) {
-		val lvl = field.levelAt(RadiationField.cellOf(player.blockPosition()), now)
+	private fun applyToPlayer(player: ServerPlayer, field: RotificationField, now: Long) {
+		val lvl = field.levelAt(RotificationField.cellOf(player.blockPosition()), now)
 
 		val prev = lastSent[player.uuid] ?: 0f
 		if (abs(lvl - prev) >= 0.5f || (lvl == 0f && prev != 0f)) {
-			RadiationMsg(lvl).sendToClient(player)
-			if (lvl < RadLevel.LOW) lastSent.remove(player.uuid) else lastSent[player.uuid] = lvl
+			RotificationMsg(lvl).sendToClient(player)
+			if (lvl < RotLevel.LOW) lastSent.remove(player.uuid) else lastSent[player.uuid] = lvl
 		}
 
-		if (lvl >= RadLevel.MODERATE) {
-			val amplifier = if (lvl >= RadLevel.HIGH) 1 else 0
+		if (lvl >= RotLevel.MODERATE) {
+			val amplifier = if (lvl >= RotLevel.HIGH) 1 else 0
 			//player.addEffect(MobEffectInstance(MobEffects.WITHER, 60, amplifier))
 		}
 	}

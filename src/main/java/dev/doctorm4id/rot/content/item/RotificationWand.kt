@@ -1,8 +1,8 @@
 package dev.doctorm4id.rot.content.item
 
 import dev.doctorm4id.m4id.text.textLiteral
-import dev.doctorm4id.rot.systems.radiation.RadLevel
-import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import dev.doctorm4id.rot.systems.rotification.RotLevel
+import dev.doctorm4id.rot.systems.rotification.RadiationSystem
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
@@ -46,11 +46,11 @@ class RotificationWand(properties : Properties) : Item(properties) {
 	override fun inventoryTick(itemStack: ItemStack, level: Level, entity: Entity, i: Int, bl: Boolean) {
 		if (!level.isClientSide && entity is Player) {
 			val radLvl = RadiationSystem.levelAt(level as ServerLevel, entity.blockPosition())
-			val levelGrade = if (radLvl >= RadLevel.HOTSPOT) "Hotspot"
-			else if (radLvl >= RadLevel.HIGH) "High"
-			else if (radLvl >= RadLevel.MODERATE) "Moderate"
-			else if (radLvl >= RadLevel.LOW) "Low"
-			else if (radLvl >= RadLevel.CLEAN) "Clean"
+			val levelGrade = if (radLvl >= RotLevel.HOTSPOT) "Hotspot"
+			else if (radLvl >= RotLevel.HIGH) "High"
+			else if (radLvl >= RotLevel.MODERATE) "Moderate"
+			else if (radLvl >= RotLevel.LOW) "Low"
+			else if (radLvl >= RotLevel.CLEAN) "Clean"
 			else "Err wat."
 
 			val message = textLiteral("[ $radLvl ]") {

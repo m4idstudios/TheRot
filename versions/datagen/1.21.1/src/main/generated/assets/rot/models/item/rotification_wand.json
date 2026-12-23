@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rot:item/radiation_wand"
+    "layer0": "rot:item/rotification_wand"
   }
 }

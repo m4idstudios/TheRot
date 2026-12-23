@@ -71,8 +71,8 @@ public class FogMixin {
 package dev.doctorm4id.rot.mixin;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.doctorm4id.rot.systems.radiation.Fog;
-import dev.doctorm4id.rot.systems.radiation.RadiationClient;
+import dev.doctorm4id.rot.systems.rotification.Fog;
+import dev.doctorm4id.rot.systems.rotification.RotificationClient;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
@@ -96,7 +96,7 @@ public class FogMixin {
 
 	@Inject(method = "setupColor", at = @At("TAIL"))
 	private static void rot$applyFogColor(Camera camera, float partialTicks, ClientLevel level, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
-		rot$strength = RadiationClient.INSTANCE.strength();
+		rot$strength = RotificationClient.INSTANCE.strength();
 		if (rot$strength <= 0.0F) return;
 
 		fogRed = Mth.lerp(rot$strength, fogRed, Fog.RED);

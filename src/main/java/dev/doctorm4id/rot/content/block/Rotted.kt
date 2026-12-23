@@ -1,6 +1,6 @@
 package dev.doctorm4id.rot.content.block
 
-import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import dev.doctorm4id.rot.systems.rotification.RadiationSystem
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource

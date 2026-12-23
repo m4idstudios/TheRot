@@ -2,15 +2,10 @@ package dev.doctorm4id.rot.platform.fabric
 
 import dev.doctorm4id.rot.TheRotCommands
 import dev.doctorm4id.rot.systems.CursorManager
-import dev.doctorm4id.rot.systems.InfestationSystem
-import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import dev.doctorm4id.rot.systems.rotification.RadiationSystem
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
-import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.damagesource.DamageSource
-import net.minecraft.world.entity.LivingEntity
 
 class FabricEventSubscriber {
 
