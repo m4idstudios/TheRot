@@ -1,10 +1,8 @@
 package dev.doctorm4id.rot
 
 import com.mojang.brigadier.CommandDispatcher
-import com.mojang.brigadier.context.CommandContext
 import dev.doctorm4id.m4id.command.addCommand
-import dev.doctorm4id.rot.systems.rotification.RotificationMsg
-import dev.doctorm4id.rot.systems.rotification.RadiationSystem
+import dev.doctorm4id.rot.systems.rotification.RotificationSystem
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
@@ -17,35 +15,57 @@ object TheRotCommands {
 
 			requires { it.hasPermission(2) }
 
-			"radiation" {
-				"cell" {
-					"getRadLvl" runs {
-						getLocalRadiation(this)
+			"rotification" {
+				"debug" {
+					"on" {
+						this runs {
+							TheRotConfig.debug = true
+						}
+					}
+					"off" {
+						this runs {
+							TheRotConfig.debug = false
+						}
 					}
 				}
 
-				"client" {
-					"setRadLvl" {
-						argFloat("radLvl") { radLvl ->
+				"cell" {
+					"get" {
+						this runs {
+							val player = source.playerOrException
+							val rotLvl = RotificationSystem.levelAt(player.serverLevel(), player.blockPosition())
+							player.sendSystemMessage(Component.literal("$rotLvl Rotification."))
+						}
+					}
+					"add" {
+						argFloat("add") { wat ->
 							this runs {
-								RotificationMsg(radLvl()).sendToClient(source.playerOrException)
-								source.playerOrException.sendSystemMessage(Component.literal("Set Client Radiation Level To " + radLvl()))
+								val player = source.playerOrException
+								RotificationSystem.addAt(player.serverLevel(), player.blockPosition(), wat())
+								player.sendSystemMessage(Component.literal("Added ${wat()} Rotification."))
+							}
+						}
+					}
+					"set" {
+						argFloat("set") { wat ->
+							this runs {
+								val player = source.playerOrException
+								RotificationSystem.setAt(player.serverLevel(), player.blockPosition(), wat())
+								player.sendSystemMessage(Component.literal("Set ${wat()} Rotification."))
+							}
+						}
+					}
+					"remove" {
+						argFloat("remove") { wat ->
+							this runs {
+								val player = source.playerOrException
+								RotificationSystem.cleanse(player.serverLevel(), player.blockPosition(), wat())
+								player.sendSystemMessage(Component.literal("Removed ${wat()} Rotification."))
 							}
 						}
 					}
 				}
 			}
-		}
-	}
-
-
-	private fun getLocalRadiation(commandContext: CommandContext<CommandSourceStack>) {
-		commandContext.run {
-			val player = source.playerOrException
-			val pos = player.blockPosition()
-			val level = player.serverLevel()
-
-			player.sendSystemMessage(Component.literal(RadiationSystem.levelAt(level, pos).toString()))
 		}
 	}
 }

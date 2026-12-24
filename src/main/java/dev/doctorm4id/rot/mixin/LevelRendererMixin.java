@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class LevelRendererMixin {
 	@Inject(method = "renderHitOutline", at = @At("HEAD"), cancellable = true)
 	private void cycle$renderHitOutline(PoseStack poseStack, VertexConsumer vertexConsumer, Entity entity, double d, double e, double f, BlockPos blockPos, BlockState blockState, CallbackInfo ci) {
-		if (blockState.is(ModContent.INSTANCE.getRADIATION_GAS())) {
+		if (blockState.is(ModContent.INSTANCE.getROTIFICATION_GAS())) {
 			ci.cancel();
 		}
 	}

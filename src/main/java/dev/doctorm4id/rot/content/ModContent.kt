@@ -52,24 +52,24 @@ object ModContent : M4idAutoRegistrar {
 
 	val BLOOMING_CYST_BLOCK by "blooming_cyst" forBlock { BloomingCystBlock(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
-		.mapColor(MapColor.COLOR_PURPLE)
+		.mapColor(MapColor.COLOR_YELLOW)
 		//.lightLevel { 2 }
 		.strength(1.0f)
 		.randomTicks()
 	) }
 	val BLOOMING_CYST_ITEM by "blooming_cyst" forItem { BlockItem(BLOOMING_CYST_BLOCK, Item.Properties() ) }
 
-	val RADIATION_GAS by "radiation_gas" forBlock { RadiationGasBlock(BlockBehaviour.Properties.of()
+	val ROTIFICATION_GAS by "rotification_gas" forBlock { RadiationGasBlock(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
 		.mapColor(MapColor.COLOR_BLACK)
 		.pushReaction(PushReaction.DESTROY)
 		.strength(-1.0F, 3600000.0F)
-		.forceSolidOn()
 		.noCollission()
 		.noOcclusion()
 		.randomTicks()
+		.forceSolidOff()
 	) }
-	val RADIATION_GAS_ITEM by "radiation_gas" forItem { BlockItem(RADIATION_GAS, Item.Properties() ) }
+	val ROTIFICATION_GAS_ITEM by "rotification_gas" forItem { BlockItem(ROTIFICATION_GAS, Item.Properties() ) }
 
 	val ROTTED_BLOCK by "rotted_block" forBlock { Block(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
@@ -114,6 +114,7 @@ object ModContent : M4idAutoRegistrar {
 		.instabreak()
 		.sound(SoundType.SCULK_VEIN)
 		.randomTicks()
+		.mapColor(MapColor.COLOR_BLACK)
 	) }
 	val ROTTED_VEIN_ITEM by "rotted_vein" forItem { BlockItem(ROTTED_VEIN, Item.Properties()) }
 
@@ -148,7 +149,7 @@ object ModContent : M4idAutoRegistrar {
 					output.accept(ROTTED_GRASS_ITEM)
 					output.accept(ROTTED_VEIN_ITEM)
 
-					output.accept(RADIATION_GAS_ITEM)
+					output.accept(ROTIFICATION_GAS_ITEM)
 				}
 				.build()
 		}

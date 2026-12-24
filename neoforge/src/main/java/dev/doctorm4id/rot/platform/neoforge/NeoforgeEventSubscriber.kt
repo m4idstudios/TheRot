@@ -4,7 +4,7 @@ import dev.doctorm4id.rot.content.ModContent
 import dev.doctorm4id.rot.systems.CursorManager
 import dev.doctorm4id.m4id.registration.M4idRegistrar
 import dev.doctorm4id.rot.TheRotCommands
-import dev.doctorm4id.rot.systems.radiation.RadiationSystem
+import dev.doctorm4id.rot.systems.rotification.RotificationSystem
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -41,7 +41,7 @@ object NeoforgeEventSubscriber {
 		val level = event.level as? ServerLevel ?: return
 
 		CursorManager.tick()
-		RadiationSystem.tick(level)
+		RotificationSystem.tick(level)
 	}
 
 	@SubscribeEvent

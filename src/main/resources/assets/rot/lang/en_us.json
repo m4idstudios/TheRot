@@ -24,8 +24,8 @@
   "item.rot.vine_wand": "Vine Wand",
   "tooltip.rot.vine_wand": "§7Little cursors that go in straight lines.",
 
-  "item.rot.radiation_wand": "Radiation Wand",
-  "tooltip.rot.radiation_wand": "§7Radiation system.",
+  "item.rot.rotification_wand": "Rotification Wand",
+  "tooltip.rot.rotification_wand": "§7Rotification system. Right click adds 1, shift right click adds 10.",
 
   "effect.rot.reprieve": "Reprieve",
   "effect.rot.rotting": "Rot Cancer",

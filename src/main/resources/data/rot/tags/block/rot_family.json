@@ -10,7 +10,6 @@
     "rot:rotted_grass",
     "rot:rotted_fence",
     "rot:rotted_wall",
-    "rot:rotted_vein",
-    "rot:radiation_gas"
+    "rot:rotted_vein"
   ]
 }

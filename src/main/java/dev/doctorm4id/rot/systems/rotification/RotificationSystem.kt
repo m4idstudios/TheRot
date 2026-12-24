@@ -14,11 +14,14 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.saveddata.SavedData
-import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.ln
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
+
+// Should prob sort this ngl... aurgh
+// gonna krill someone, forbid thy god shall only know knwoledghe OF CUSFAKCING
 
 object RotLevel {
 	const val CLEAN = 0.0f
@@ -28,6 +31,30 @@ object RotLevel {
 	const val HOTSPOT = 75f
 }
 
+enum class RotGrade {
+	CLEAN,
+	LOW,
+	MODERATE,
+	HIGH,
+	HOTSPOT
+}
+
+fun grade(rotLvl: Float): RotGrade = when {
+	rotLvl >= RotLevel.HOTSPOT -> RotGrade.HOTSPOT
+	rotLvl >= RotLevel.HIGH -> RotGrade.HIGH
+	rotLvl >= RotLevel.MODERATE -> RotGrade.MODERATE
+	rotLvl >= RotLevel.LOW -> RotGrade.LOW
+	else -> RotGrade.CLEAN
+}
+
+fun debug(rotLvl: Float): Float = when {
+	rotLvl >= RotLevel.HOTSPOT -> 1f
+	rotLvl >= RotLevel.HIGH -> .75f
+	rotLvl >= RotLevel.MODERATE -> .5f
+	rotLvl >= RotLevel.LOW -> .25f
+	else -> .0f
+}
+
 class RotificationField : SavedData() {
 
 	private val levels = Long2FloatOpenHashMap()
@@ -35,10 +62,14 @@ class RotificationField : SavedData() {
 	val active = LongOpenHashSet()
 	var passIndex = 0
 
-	fun levelAt(cell: Long, now: Long): Float {
+/*	fun levelAt(cell: Long, now: Long): Float {
 		if (!levels.containsKey(cell)) return 0f
 		val dt = (now - stamps.get(cell)).coerceAtLeast(0L)
 		return (levels.get(cell) * exp(-DECAY_PER_TICK * dt)).toFloat()
+	}*/
+
+	fun levelAt(cell: Long, now: Long): Float {
+		return if (levels.containsKey(cell)) levels.get(cell) else 0f
 	}
 
 	fun setLevel(cell: Long, value: Float, now: Long) {
@@ -55,6 +86,8 @@ class RotificationField : SavedData() {
 	}
 
 	fun add(cell: Long, amount: Float, now: Long) = setLevel(cell, levelAt(cell, now) + amount, now)
+
+	fun cells(): LongArray = levels.keys.toLongArray()
 
 	override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
 		val keys = levels.keys.toLongArray()
@@ -90,15 +123,19 @@ class RotificationField : SavedData() {
 		private val FACTORY = Factory(::RotificationField, ::load, null)
 
 		fun get(level: ServerLevel): RotificationField =
-			level.dataStorage.computeIfAbsent(FACTORY, "rot_radiation")
+			level.dataStorage.computeIfAbsent(FACTORY, "rot_rotification")
 	}
 }
 
-object RadiationSystem {
+object RotificationSystem {
 	private const val PASS_INTERVAL = 20L
 	private const val MAX_CELLS_PER_PASS = 128
 	private const val DIFFUSE_SHARE = 0.05f
 	private const val MAX_CURSORS = 1128
+
+	fun setAt(level: ServerLevel, pos: BlockPos, amount: Float) {
+		RotificationField.get(level).setLevel(RotificationField.cellOf(pos), amount, level.gameTime)
+	}
 
 	fun addAt(level: ServerLevel, pos: BlockPos, amount: Float) {
 		RotificationField.get(level).add(RotificationField.cellOf(pos), amount, level.gameTime)
@@ -172,9 +209,10 @@ object RadiationSystem {
 		}
 
 		diffuse(field, cell, lvl, now)
-		if (lvl >= RotLevel.MODERATE) infection(level, cell, lvl)
-		//if (lvl >= RadLevel.HIGH) infectionGAS(level, cell, lvl)
-		if (lvl >= RotLevel.MODERATE) trySpawnCursor(level, cell, lvl)
+
+		//if (lvl >= RotLevel.MODERATE) infection(level, cell, lvl)
+		//if (lvl >= RotLevel.LOW) infectionGAS(level, cell, lvl)
+		//if (lvl >= RotLevel.MODERATE) trySpawnCursor(level, cell, lvl)
 	}
 
 	private fun diffuse(field: RotificationField, cell: Long, lvl: Float, now: Long) {
@@ -236,7 +274,7 @@ object RadiationSystem {
 			val state = level.getBlockState(pos)
 
 			if (pos.isNotSolid(level) && !state.`is`(ModContent.BlockTags.ROT_FAMILY) && level.hasSolidNeighbor(pos)) {
-				level.setBlockAndUpdate(pos.immutable(), ModContent.RADIATION_GAS.defaultBlockState())
+				level.setBlockAndUpdate(pos.immutable(), ModContent.ROTIFICATION_GAS.defaultBlockState())
 			}
 
 			pos.move(Direction.DOWN)
@@ -265,16 +303,73 @@ object RadiationSystem {
 		}
 	}
 
-	private val lastSent = HashMap<UUID, Float>()
+	private const val SEND_RADIUS_H = 12   // cells (8 blocks each)
+	private const val SEND_RADIUS_V = 6
+	// The M4id codec sends a string, and Minecraft caps those at 32767 chars. Each cell costs ~14 chars.
+	private const val MAX_CELLS_SENT = 1500
+	private const val SEND_TOLERANCE = 0.001f
+	private val lastCells = HashMap<java.util.UUID, Long2FloatOpenHashMap>()
+
+	private fun sameWithin(a: Long2FloatOpenHashMap, b: Long2FloatOpenHashMap, tolerance: Float): Boolean {
+		if (a.size != b.size) return false
+		val it = a.long2FloatEntrySet().fastIterator()
+		while (it.hasNext()) {
+			val e = it.next()
+			if (!b.containsKey(e.longKey) || Math.abs(e.floatValue - b.get(e.longKey)) > tolerance) return false
+		}
+		return true
+	}
+
+	private fun sendCells(player: ServerPlayer, field: RotificationField, now: Long) {
+		val pcx = player.blockX shr 3
+		val pcy = player.blockY shr 3
+		val pcz = player.blockZ shr 3
+		var out = Long2FloatOpenHashMap()
+		for (cell in field.cells()) {
+			val cx = BlockPos.getX(cell)
+			val cy = BlockPos.getY(cell)
+			val cz = BlockPos.getZ(cell)
+			if (abs(cx - pcx) > SEND_RADIUS_H || abs(cz - pcz) > SEND_RADIUS_H || abs(cy - pcy) > SEND_RADIUS_V) continue
+			val lvl = field.levelAt(cell, now)
+			if (lvl >= 0.01f) out.put(cell, lvl)
+		}
+
+		if (out.size > MAX_CELLS_SENT) {
+			val nearest = out.keys.toLongArray().sortedBy {
+				val dx = BlockPos.getX(it) - pcx
+				val dy = BlockPos.getY(it) - pcy
+				val dz = BlockPos.getZ(it) - pcz
+				dx * dx + dy * dy + dz * dz
+			}.take(MAX_CELLS_SENT)
+			val capped = Long2FloatOpenHashMap()
+			for (k in nearest) capped.put(k, out.get(k))
+			out = capped
+		}
+
+		if (sameWithin(out, lastCells[player.uuid] ?: Long2FloatOpenHashMap(), SEND_TOLERANCE)) return
+		if (out.isEmpty()) lastCells.remove(player.uuid) else lastCells[player.uuid] = out
+
+		val offsets = IntArray(out.size)
+		val milli = IntArray(out.size)
+		var i = 0
+		val it = out.long2FloatEntrySet().fastIterator()
+		while (it.hasNext()) {
+			val e = it.next()
+			val dx = BlockPos.getX(e.longKey) - pcx
+			val dy = BlockPos.getY(e.longKey) - pcy
+			val dz = BlockPos.getZ(e.longKey) - pcz
+			offsets[i] = (dx + 32) or ((dy + 32) shl 6) or ((dz + 32) shl 12)
+			milli[i] = (e.floatValue * 1000f).roundToInt()
+			i++
+		}
+		RotificationCellsMsg(pcx, pcy, pcz, offsets, milli).sendToClient(player)
+	}
 
 	private fun applyToPlayer(player: ServerPlayer, field: RotificationField, now: Long) {
-		val lvl = field.levelAt(RotificationField.cellOf(player.blockPosition()), now)
+		sendCells(player, field, now)
 
-		val prev = lastSent[player.uuid] ?: 0f
-		if (abs(lvl - prev) >= 0.5f || (lvl == 0f && prev != 0f)) {
-			RotificationMsg(lvl).sendToClient(player)
-			if (lvl < RotLevel.LOW) lastSent.remove(player.uuid) else lastSent[player.uuid] = lvl
-		}
+		val lvl = field.levelAt(RotificationField.cellOf(player.blockPosition()), now)
+		if (lvl < RotLevel.LOW) return
 
 		if (lvl >= RotLevel.MODERATE) {
 			val amplifier = if (lvl >= RotLevel.HIGH) 1 else 0

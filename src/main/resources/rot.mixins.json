@@ -7,9 +7,9 @@
     "defaultRequire": 1
   },
   "mixins": [
-
   ],
   "client": [
+    "DebugRendererMixin",
     "FogMixin",
     "LevelRendererMixin"
   ]
