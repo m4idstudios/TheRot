@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://modrinth.com/mod/rot"><img src="https://github.com/user-attachments/assets/213a5199-2b9a-4f6d-9105-6ec5065f6fc8"></a>
+<a><img src="https://github.com/user-attachments/assets/ee3a24ac-6c6b-40fe-9b45-cadc113035d3"></a>
 
 [![REQUIRES - FABRIC API](https://img.shields.io/badge/REQUIRES-M4id-000000?style=for-the-badge)](https://modrinth.com/mod/fabric)
 [![CHAT WITH US ON - DISCORD](https://img.shields.io/badge/CHAT_WITH_US_ON-DISCORD-5865F2?style=for-the-badge&logo=discord)](https://discord.gg/invite/gVEyEcyCQw)
