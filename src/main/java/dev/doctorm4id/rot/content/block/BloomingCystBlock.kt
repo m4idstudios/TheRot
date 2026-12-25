@@ -8,8 +8,6 @@ import net.minecraft.world.level.block.state.BlockState
 
 class BloomingCystBlock(properties: Properties) : Block(properties), Rotted {
 
-	override val radiationAmount: Float = 2.0f
-
 	override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
 		super.randomTick(state, level, pos, random)
 
