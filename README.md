@@ -12,6 +12,8 @@
 
 </div>
 
+<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
+
 # Creator Note
 - **The Rot is in ALPHA** It does not begin on it's own, simply a demo. To start an infection, enter Creative Mode and get the beautiful wands to start messing around.
 
@@ -23,6 +25,8 @@
 
 - There is **no** AI used at all.
 
+<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
+
 # FaQ
 - **When next update?** Before/During New Years is the target I have for the lil big update I have.
 
@@ -32,7 +36,7 @@
 
 - **Support for OLDER versions?** No.... 1.20.1 will most likely no longer be supported nor planned.
 
----
+<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
 
 # Modpack Permission
 
@@ -40,14 +44,6 @@ You are free to include **Rot** in your modpacks. :333
 
 Attribution is appreciated!
 
----
+<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
 
-<div align="center">
-  
-**(Description Updated: December 21th, 2026.)**
-
-</div>
-
----
-
-![m4idstudios.com](https://cdn.modrinth.com/data/cached_images/771fb060cc532c2dab6bbb6d8ef770eeb3276232_0.webp)
+<img alt="m4idstudiostherotbanner" src="https://github.com/user-attachments/assets/02c8ad4f-d7da-4cb9-ac9d-e924e74adbb9" />
