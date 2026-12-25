@@ -23,6 +23,9 @@ import kotlin.math.sqrt
 // Should prob sort this ngl... aurgh
 // gonna krill someone, forbid thy god shall only know knwoledghe OF CUSFAKCING
 
+// I will litterally cry if someone fumkin steals this and/or feeds it into ai...
+// this is prob my most biggest singular thingie.
+
 object RotLevel {
 	const val CLEAN = 0.0f
 	const val LOW = 1f
@@ -208,7 +211,7 @@ object RotificationSystem {
 			return
 		}
 
-		diffuse(field, cell, lvl, now)
+		if (lvl >= RotLevel.MODERATE) diffuse(field, cell, lvl, now)
 
 		//if (lvl >= RotLevel.MODERATE) infection(level, cell, lvl)
 		//if (lvl >= RotLevel.LOW) infectionGAS(level, cell, lvl)
