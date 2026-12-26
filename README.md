@@ -51,4 +51,4 @@ A: NO, it is fully HUMAN MADE.
 
 <img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
 
-<img alt="m4idstudiostherotbanner" src="https://github.com/user-attachments/assets/02c8ad4f-d7da-4cb9-ac9d-e924e74adbb9" />
+<img alt="M4ID Studios. Made by Humans With Love <3" src="https://github.com/user-attachments/assets/ef710217-df6d-40e8-93b2-2557ae27be9c" />
