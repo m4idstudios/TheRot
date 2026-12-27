@@ -8,6 +8,7 @@ build/
 !**/src/test/**/build/
 
 src/main/java/dev/doctorm4id/rotx/
+native/rot-native/target
 
 run/
 logs/
