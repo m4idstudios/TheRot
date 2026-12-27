@@ -2,4 +2,4 @@ jdk:
   - openjdk21
 
 install:
-  - ./gradlew clean build publishM4idToMavenLocal
+  - ./gradlew clean build publishTheRotToMavenLocal
