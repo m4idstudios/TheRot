@@ -87,6 +87,7 @@ loom {
 		ideConfigGenerated(true)
 		runDir = "run/"
 		environment = "client"
+		vmArg("-Drot.native.path=${rootProject.file("native/rot-native/target/debug/librot_native.so").absolutePath}")
 		programArgs("--username=Dev")
 		configName = "Fabric Client"
 	}
@@ -95,6 +96,7 @@ loom {
 		ideConfigGenerated(true)
 		runDir = "run/"
 		environment = "server"
+		vmArg("-Drot.native.path=${rootProject.file("native/rot-native/target/debug/librot_native.so").absolutePath}")
 		configName = "Fabric Server"
 	}
 }

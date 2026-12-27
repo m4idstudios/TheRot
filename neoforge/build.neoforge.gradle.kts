@@ -96,12 +96,14 @@ neoForge {
 		register("client") {
 			client()
 			gameDirectory = file("run/")
+			systemProperty("rot.native.path", rootProject.file("native/rot-native/target/debug/librot_native.so").absolutePath)
 			ideName = "NeoForge Client (${stonecutter.current.version})"
 			programArgument("--username=Dev")
 		}
 		register("server") {
 			server()
 			gameDirectory = file("run/")
+			systemProperty("rot.native.path", rootProject.file("native/rot-native/target/debug/librot_native.so").absolutePath)
 			ideName = "NeoForge Server (${stonecutter.current.version})"
 		}
 	}
