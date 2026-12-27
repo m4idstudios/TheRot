@@ -15,7 +15,8 @@
 <img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
 
 # About
-**The Rot** is a infection mod.
+**The Rot** is a infection mod aiming to be vanilla friendly.
+
 TODO: Update dat description RAH.
 
 For any questions, join the [Discord server](https://discord.m4idstudios.com).
