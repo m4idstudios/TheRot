@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component
 
 object TheRotCommands {
 	fun register(dispatcher: CommandDispatcher<CommandSourceStack>, buildContext: CommandBuildContext, selection: Commands.CommandSelection) {
-
 		dispatcher.addCommand(TheRot.MOD_ID) {
 
 			requires { it.hasPermission(2) }

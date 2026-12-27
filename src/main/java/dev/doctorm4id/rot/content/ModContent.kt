@@ -9,6 +9,7 @@ import dev.doctorm4id.rot.content.block.BloomingCystBlock
 import dev.doctorm4id.rot.content.block.RotVeinBlock
 import dev.doctorm4id.rot.content.block.RottedFloraBlock
 import dev.doctorm4id.rot.content.block.RadiationGasBlock
+import dev.doctorm4id.rot.content.block.RottedBlock
 import dev.doctorm4id.rot.content.effect.RadiationEffect
 import dev.doctorm4id.rot.content.item.ChunkWand
 import dev.doctorm4id.rot.content.item.CursorWand
@@ -38,7 +39,6 @@ import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
 
 object ModContent : M4idAutoRegistrar {
-
 	val CURSOR_WAND_ITEM by "cursor_wand" forItem { CursorWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
 	val INFEST_WAND_ITEM by "infest_wand" forItem { InfestWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
@@ -53,7 +53,6 @@ object ModContent : M4idAutoRegistrar {
 	val BLOOMING_CYST_BLOCK by "blooming_cyst" forBlock { BloomingCystBlock(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
 		.mapColor(MapColor.COLOR_YELLOW)
-		//.lightLevel { 2 }
 		.strength(1.0f)
 		.randomTicks()
 	) }
@@ -71,7 +70,7 @@ object ModContent : M4idAutoRegistrar {
 	) }
 	val ROTIFICATION_GAS_ITEM by "rotification_gas" forItem { BlockItem(ROTIFICATION_GAS, Item.Properties() ) }
 
-	val ROTTED_BLOCK by "rotted_block" forBlock { Block(BlockBehaviour.Properties.of()
+	val ROTTED_BLOCK by "rotted_block" forBlock { RottedBlock(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
 		.mapColor(MapColor.COLOR_BLACK)
 		.strength(1.5f)
@@ -106,8 +105,6 @@ object ModContent : M4idAutoRegistrar {
 	val ROTTED_GRASS_ITEM by "rotted_grass" forItem { BlockItem(ROTTED_GRASS, Item.Properties()) }
 
 	val NULL_CYAN by "null_cyan" forBlock { Block(BlockBehaviour.Properties.of() ) }
-
-	val NULL_PINK by "null_pink" forBlock { Block(BlockBehaviour.Properties.of() ) }
 
 	val ROTTED_VEIN by "rotted_vein" forBlock { RotVeinBlock(BlockBehaviour.Properties.of()
 		.noCollission()

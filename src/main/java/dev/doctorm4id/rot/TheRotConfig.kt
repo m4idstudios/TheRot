@@ -8,7 +8,6 @@ object TheRotConfig {
 	private val file = DataFile.forServer(File("config/therot.json"))
 
 	var debug by fileClient.of<Boolean> { false }
-	var meow by file.of<String> { "catT" }
 
 	fun init() {
 		file.save()
@@ -16,5 +15,4 @@ object TheRotConfig {
 	fun initClient() {
 		fileClient.save()
 	}
-
 }

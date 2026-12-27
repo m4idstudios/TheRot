@@ -11,9 +11,9 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.context.UseOnContext
 
 class CursorWand(props: Properties) : Item( props.stacksTo(1).fireResistant() ) {
-
 	override fun useOn(ctx: UseOnContext): InteractionResult {
 		val level = ctx.level
+
 		if (level is ServerLevel) {
 			val spawnPos: BlockPos = ctx.clickedPos.relative(ctx.clickedFace)
 
@@ -25,12 +25,7 @@ class CursorWand(props: Properties) : Item( props.stacksTo(1).fireResistant() ) 
 		return InteractionResult.SUCCESS
 	}
 
-	override fun appendHoverText(
-		itemStack: ItemStack,
-		tooltipContext: TooltipContext,
-		list: List<Component>,
-		tooltipFlag: TooltipFlag
-	) {
+	override fun appendHoverText(itemStack: ItemStack, tooltipContext: TooltipContext, list: List<Component>, tooltipFlag: TooltipFlag) {
 		val tooltip = list as MutableList<Component>
 
 		tooltip.add(Component.translatable("tooltip.rot.cursor_wand"))

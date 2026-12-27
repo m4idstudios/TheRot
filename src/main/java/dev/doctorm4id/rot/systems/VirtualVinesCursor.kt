@@ -1,9 +1,6 @@
 package dev.doctorm4id.rot.systems
 
-import dev.doctorm4id.m4id.ext.adjacentNeighbors
 import dev.doctorm4id.m4id.ext.isExposedToAir
-import dev.doctorm4id.m4id.ext.isNotSolid
-import dev.doctorm4id.m4id.ext.neighborsCube
 import dev.doctorm4id.rot.content.ModContent
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
@@ -12,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
 
 class VirtualVinesCursor(level: ServerLevel) : VirtualCursor(level) {
-
 	override fun neighborOffsets(): Array<BlockPos> = FACE_NEIGHBORS
 	override fun usesDirectTargeting(): Boolean = true
 	private var failedAttempts = 0

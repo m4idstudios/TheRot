@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 
 class VirtualSurfaceInfectorCursor(level: ServerLevel) : VirtualCursor(level) {
-
 	override fun isTarget(level: Level, pos: BlockPos): Boolean {
 		val blockState = getWorld().getBlockState(pos)
 		return !blockState.`is`(ModContent.BlockTags.ROT_FAMILY) && shouldInfest(level, pos)

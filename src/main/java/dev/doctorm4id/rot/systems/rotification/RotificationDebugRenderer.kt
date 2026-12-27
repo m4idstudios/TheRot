@@ -8,14 +8,11 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.debug.DebugRenderer
 import net.minecraft.client.renderer.debug.DebugRenderer.renderFloatingText
-import net.minecraft.client.renderer.debug.DebugRenderer.renderFilledBox
 import net.minecraft.core.BlockPos
 import kotlin.math.floor
 
 class RotificationDebugRenderer : DebugRenderer.SimpleDebugRenderer {
     override fun render(poseStack: PoseStack, buffers: MultiBufferSource, camX: Double, camY: Double, camZ: Double) {
-        //val consumer = buffers.getBuffer(RenderType.lines())
-
         val pcx = floor(camX).toInt() shr 3
         val pcy = floor(camY).toInt() shr 3
         val pcz = floor(camZ).toInt() shr 3

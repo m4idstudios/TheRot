@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level
 class RotificationWand(properties : Properties) : Item(properties) {
 	override fun useOn(ctx: UseOnContext): InteractionResult {
 		val level = ctx.level
+
 		if (level is ServerLevel) {
 			val crouching = ctx.player?.isCrouching
 			val targetPos: BlockPos = ctx.clickedPos
@@ -32,12 +33,7 @@ class RotificationWand(properties : Properties) : Item(properties) {
 		return InteractionResult.SUCCESS
 	}
 
-	override fun appendHoverText(
-		itemStack: ItemStack,
-		tooltipContext: TooltipContext,
-		list: List<Component>,
-		tooltipFlag: TooltipFlag
-	) {
+	override fun appendHoverText(itemStack: ItemStack, tooltipContext: TooltipContext, list: List<Component>, tooltipFlag: TooltipFlag) {
 		val tooltip = list as MutableList<Component>
 
 		tooltip.add(Component.translatable("tooltip.rot.rotification_wand"))
@@ -52,7 +48,6 @@ class RotificationWand(properties : Properties) : Item(properties) {
 			}
 
 			entity.displayClientMessage(message, true)
-
 		}
 	}
 }

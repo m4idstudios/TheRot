@@ -6,7 +6,6 @@ import dev.doctorm4id.rot.content.ModContent
 import net.fabricmc.api.ModInitializer
 
 class FabricEntrypoint : ModInitializer {
-
 	override fun onInitialize() {
 		TheRot().onInitialize()
 		FabricEventSubscriber().registerEvents()

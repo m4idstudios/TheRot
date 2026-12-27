@@ -14,16 +14,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent
 
 @EventBusSubscriber(modid = TheRot.MOD_ID, value = [Dist.CLIENT])
 object NeoforgeClientEventSubscriber {
-
 	@SubscribeEvent
 	fun onClientSetup(event: FMLClientSetupEvent) {
 		TheRot().onInitializeClient()
-
-/*		event.enqueueWork {
-			ModRenderLayers.CUTOUT_BLOCKS.forEach { block ->
-				ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout())
-			}
-		}*/
 	}
 
 	@SubscribeEvent

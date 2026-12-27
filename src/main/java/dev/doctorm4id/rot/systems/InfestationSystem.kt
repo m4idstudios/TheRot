@@ -1,7 +1,7 @@
 package dev.doctorm4id.rot.systems
 
-import dev.doctorm4id.m4id.ext.isSolid
 import dev.doctorm4id.m4id.M4id
+import dev.doctorm4id.m4id.ext.isSolid
 import dev.doctorm4id.rot.content.ModContent
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -12,11 +12,9 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.level.block.*
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.Property
 
 object InfestationSystem {
-
 	private val randomCyst = M4id.Pool<Block>().apply {
 		addEntry(ModContent.ROTTED_BLOCK, 200)
 		addEntry(ModContent.BLOOMING_CYST_BLOCK, 10)
@@ -72,7 +70,7 @@ object InfestationSystem {
 		placeVeinAroundBlock(level, pos)
 	}
 
-	// maybe add these two to M4id...
+	// TODO: maybe add these two to M4id...
 	private fun copySharedProperties(source: BlockState, target: BlockState): BlockState {
 		var result = target
 

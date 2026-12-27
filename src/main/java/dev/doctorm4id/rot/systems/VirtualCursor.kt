@@ -13,7 +13,6 @@ import java.util.UUID
 import kotlin.random.Random
 
 open class VirtualCursor(var level: ServerLevel) : ICursor {
-
 	companion object {
 		private val NEIGHBOR_OFFSETS: Array<BlockPos> = buildList {
 			for (x in -1..1) {
@@ -43,27 +42,18 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 	private val positionsSearched: LongOpenHashSet = LongOpenHashSet()
 	val visitedPositions: MutableSet<Long> = HashSet()
 
-	// These gets overridden anyway.
 	protected open fun isTarget(level: Level, pos: BlockPos): Boolean = !getWorld().getBlockState(pos).`is`(ModContent.BlockTags.ROT_FAMILY)
 	protected open fun changeBlock(pos: BlockPos) {
 		if (getWorld().setBlock(pos, ModContent.NULL_CYAN.defaultBlockState(), 3)) {
 			onBlockPlaced(pos)
 		}
 	}
-	protected open fun isObstructed(state: BlockState, pos: BlockPos): Boolean {
-		//if (BlockUtil.getBlockDistanceSquared(origin, pos) > 20 * 20) return true
-		//if (StoatBlockUtil.isAir(state)) return true
-		if (visitedPositions.contains(pos.asLong())) return true
-
-		return false
-	}
+	protected open fun isObstructed(state: BlockState, pos: BlockPos): Boolean = visitedPositions.contains(pos.asLong())
 	protected open fun onBlockPlaced(pos: BlockPos) {}
 	protected open fun neighborOffsets(): Array<BlockPos> = NEIGHBOR_OFFSETS
 	protected open fun usesDirectTargeting(): Boolean = false
 	protected open fun findDirectTarget(): BlockPos? = null
-	protected open fun onSearchFailed() {
-		setState(State.FINISHED)
-	}
+	protected open fun onSearchFailed() = setState(State.FINISHED)
 
 	private fun hasExpired(): Boolean {
 		return (getWorld().gameTime - creationTime) > M4id.Tick.convertSecondsToTicks(20)
@@ -105,9 +95,8 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 
 			val currentBlock = searchQueue.poll() ?: return@repeat
 
-/*			if (!level.getBlockState(currentBlock).`is`(ModContent.BlockTags.ROT_FAMILY)) {
-				level.setBlock(currentBlock, Blocks.WHITE_STAINED_GLASS.defaultBlockState(), 3)
-			}*/
+			// For debugging. TODO: Add later to debugRenderer.
+			// level.setBlock(currentBlock, Blocks.WHITE_STAINED_GLASS.defaultBlockState(), 3)
 
 			if (currentBlock != pos && isTarget(level, currentBlock)) {
 				target = currentBlock
@@ -198,7 +187,7 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 	override fun getWorld(): Level = level
 	override fun getPos(): BlockPos? = pos
 	override fun moveTo(x: Int, y: Int, z: Int) { pos = BlockPos(x, y, z) }
-	override fun setState(newState: State) { state = newState }
+	override fun setState(state: State) { this@VirtualCursor.state = state }
 
 	override fun isExpired(): Boolean = expired
 	override fun setExpired() { expired = true }

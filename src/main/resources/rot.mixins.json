@@ -11,6 +11,7 @@
   "client": [
     "DebugRendererMixin",
     "FogMixin",
-    "LevelRendererMixin"
+    "LevelRendererMixin",
+    "SkyColorMixin"
   ]
 }

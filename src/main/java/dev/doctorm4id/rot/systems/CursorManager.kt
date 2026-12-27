@@ -1,6 +1,5 @@
 package dev.doctorm4id.rot.systems
 
-import dev.doctorm4id.rot.TheRot
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 

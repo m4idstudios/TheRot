@@ -46,8 +46,6 @@ object RotificationClientTick {
             val py = by + rnd.nextDouble() * 8.0
             val pz = bz + rnd.nextDouble() * 8.0
 
-            val type = if (rnd.nextInt(12) == 0) ParticleTypes.CLOUD else ParticleTypes.ASH
-
             level.addParticle(ParticleTypes.ASH, px, py, pz, 0.0, 0.0, 0.0)
             budget--
         }

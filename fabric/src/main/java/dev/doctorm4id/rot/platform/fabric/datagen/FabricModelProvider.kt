@@ -9,13 +9,10 @@ import net.minecraft.data.models.ItemModelGenerators
 import net.minecraft.data.models.model.ModelTemplates
 
 class FabricModelProvider(output: FabricDataOutput) : FabricModelProvider(output) {
-
 	override fun generateBlockStateModels(blockStateModelGenerator: BlockModelGenerators?) {
-
 		blockStateModelGenerator?.createTrivialCube(ModContent.ROTIFICATION_GAS)
 		blockStateModelGenerator?.createSimpleFlatItemModel(ModContent.ROTIFICATION_GAS)
 
-		//blockStateModelGenerator?.createTrivialCube(ModContent.ROTTED_LEAVES)
 		blockStateModelGenerator?.family(ModContent.ROTTED_BLOCK)
 			?.fence(ModContent.ROTTED_FENCE)
 			?.slab(ModContent.ROTTED_SLAB)

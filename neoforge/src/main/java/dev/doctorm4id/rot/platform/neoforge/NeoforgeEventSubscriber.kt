@@ -17,16 +17,6 @@ import net.neoforged.neoforge.registries.RegisterEvent
 
 @EventBusSubscriber
 object NeoforgeEventSubscriber {
-
-/*	@SubscribeEvent
-	fun onPlayerDamage(event: LivingDamageEvent.Post) {
-		if (event.entity is ServerPlayer && event.newDamage > 0) {
-
-			val player = event.entity as ServerPlayer
-			//ExampleEventHandler().onPlayerHurt(player)
-		}
-	}*/
-
 	@SubscribeEvent
 	fun registerRegistryContent(evt: RegisterEvent) {
 		M4idRegistrar[ModContent].content.forEach { entry ->

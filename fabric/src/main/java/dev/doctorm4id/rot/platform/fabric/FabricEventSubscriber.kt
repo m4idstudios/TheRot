@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 
 class FabricEventSubscriber {
-
 	fun registerEvents() {
 		ServerLifecycleEvents.SERVER_STOPPING.register {
 			CursorManager.clear()

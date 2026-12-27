@@ -11,9 +11,9 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.context.UseOnContext
 
 class InfestWand(properties : Properties) : Item(properties) {
-
 	override fun useOn(ctx: UseOnContext): InteractionResult {
 		val level = ctx.level
+
 		if (level is ServerLevel) {
 			val targetPos: BlockPos = ctx.clickedPos
 
@@ -25,12 +25,7 @@ class InfestWand(properties : Properties) : Item(properties) {
 		return InteractionResult.SUCCESS
 	}
 
-	override fun appendHoverText(
-		itemStack: ItemStack,
-		tooltipContext: TooltipContext,
-		list: List<Component>,
-		tooltipFlag: TooltipFlag
-	) {
+	override fun appendHoverText(itemStack: ItemStack, tooltipContext: TooltipContext, list: List<Component>, tooltipFlag: TooltipFlag) {
 		val tooltip = list as MutableList<Component>
 
 		tooltip.add(Component.translatable("tooltip.rot.infest_wand"))
