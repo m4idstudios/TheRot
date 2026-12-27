@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.GrassBlock
 
+// TODO: When rotification level is above 200, the effect doesn't work. Not turning grass to coarse dirt.
 class GrassEffect : IRotificationEffect {
     override fun getName(): ResourceLocation? = ResourceLocation.fromNamespaceAndPath("rot", "grass")
 
@@ -20,9 +21,9 @@ class GrassEffect : IRotificationEffect {
         val chance = (lvl / RotLevel.HOTSPOT).coerceIn(0.15f, 1f)
         if (level.random.nextFloat() > chance) return
 
-        val x = (BlockPos.getX(cell) shl 3) + level.random.nextInt(10 + (lvl / RotLevel.MODERATE).toInt())
-        val z = (BlockPos.getZ(cell) shl 3) + level.random.nextInt(10 + (lvl / RotLevel.MODERATE).toInt())
-        val top = (BlockPos.getY(cell) shl 3) + 9 + (lvl / RotLevel.MODERATE).toInt()
+        val x = (BlockPos.getX(cell) shl 3) + level.random.nextInt(8)
+        val z = (BlockPos.getZ(cell) shl 3) + level.random.nextInt(8)
+        val top = (BlockPos.getY(cell) shl 3) + 7
 
         val pos = BlockPos.MutableBlockPos(x, top, z)
         if (!level.hasChunkAt(pos)) return
