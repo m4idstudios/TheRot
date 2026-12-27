@@ -144,7 +144,7 @@ dependencies {
 	// implementation(libs.moulberry.mixinconstraints)
 	// jarJar(libs.moulberry.mixinconstraints)
 	implementation("thedarkcolour:kotlinforforge-neoforge:${prop("deps.neoforge-language-kotlin")}")
-	implementation("net.java.dev.jna:jna:5.17.0")
+	implementation("net.java.dev.jna:jna:5.14.0")
 
 	implementation("com.github.DoctorM4id.M4id:${prop("deps.minecraft")}-neoforge:${prop("deps.m4id")}")
 }

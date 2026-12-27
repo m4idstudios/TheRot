@@ -139,6 +139,6 @@ dependencies {
 
 	modImplementation("com.github.DoctorM4id.M4id:${prop("deps.minecraft")}-fabric:${prop("deps.m4id")}")
 
-	implementation("net.java.dev.jna:jna:5.17.0")
+	implementation("net.java.dev.jna:jna:5.14.0")
 	implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3")
 }
