@@ -15,7 +15,8 @@
 <img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
 
 # About
-**The Rot** is a infection mod.
+**The Rot** is a infection mod aiming to be vanilla friendly.
+
 TODO: Update dat description RAH.
 
 For any questions, join the [Discord server](https://discord.m4idstudios.com).
@@ -51,4 +52,4 @@ A: NO, it is fully HUMAN MADE.
 
 <img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
 
-<img alt="M4ID Studios. Made by Humans With Love <3" src="https://github.com/user-attachments/assets/ef710217-df6d-40e8-93b2-2557ae27be9c" />
+<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/effe3d34-0ad4-4614-9da0-485e5f7ccb44" />
