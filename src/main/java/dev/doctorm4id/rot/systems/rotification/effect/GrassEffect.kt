@@ -1,7 +1,6 @@
 package dev.doctorm4id.rot.systems.rotification.effect
 
 import dev.doctorm4id.rot.api.rotification.IRotificationEffect
-import dev.doctorm4id.rot.content.ModContent
 import dev.doctorm4id.rot.systems.rotification.RotLevel
 import dev.doctorm4id.rot.systems.rotification.RotificationField
 import net.minecraft.core.BlockPos

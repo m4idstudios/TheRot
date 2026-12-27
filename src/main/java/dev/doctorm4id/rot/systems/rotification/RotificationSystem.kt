@@ -1,6 +1,6 @@
 package dev.doctorm4id.rot.systems.rotification
 
-import dev.doctorm4id.m4id.ext.isNotSolid
+import dev.doctorm4id.rot.api.TheRotAPI
 import dev.doctorm4id.rot.content.ModContent
 import dev.doctorm4id.rot.systems.CursorManager
 import dev.doctorm4id.rot.systems.InfestationSystem
@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.saveddata.SavedData
 import kotlin.math.abs
-import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -25,6 +24,8 @@ import kotlin.math.sqrt
 
 // I will litterally cry if someone fumkin steals this and/or feeds it into ai...
 // this is prob my most biggest singular thingie.
+
+// Not to sure about this system anymore, as it's impossible to contain? I could just add a way to have the player reduce radiation in the area or something.
 
 object RotLevel {
 	const val CLEAN = 0.0f
@@ -59,17 +60,16 @@ fun debug(rotLvl: Float): Float = when {
 }
 
 class RotificationField : SavedData() {
-
 	private val levels = Long2FloatOpenHashMap()
 	private val stamps = Long2LongOpenHashMap()
 	val active = LongOpenHashSet()
 	var passIndex = 0
 
-/*	fun levelAt(cell: Long, now: Long): Float {
-		if (!levels.containsKey(cell)) return 0f
-		val dt = (now - stamps.get(cell)).coerceAtLeast(0L)
-		return (levels.get(cell) * exp(-DECAY_PER_TICK * dt)).toFloat()
-	}*/
+	/*	fun levelAt(cell: Long, now: Long): Float {
+            if (!levels.containsKey(cell)) return 0f
+            val dt = (now - stamps.get(cell)).coerceAtLeast(0L)
+            return (levels.get(cell) * exp(-DECAY_PER_TICK * dt)).toFloat()
+        }*/
 
 	fun levelAt(cell: Long, now: Long): Float {
 		return if (levels.containsKey(cell)) levels.get(cell) else 0f
@@ -131,9 +131,10 @@ class RotificationField : SavedData() {
 }
 
 object RotificationSystem {
+	private val effects = TheRotAPI.ROTIFICATION_EFFECTS.values.map { it() }
+
 	private const val PASS_INTERVAL = 20L
 	private const val MAX_CELLS_PER_PASS = 128
-	private const val DIFFUSE_SHARE = 0.05f
 	private const val MAX_CURSORS = 1128
 
 	fun setAt(level: ServerLevel, pos: BlockPos, amount: Float) {
@@ -186,20 +187,6 @@ object RotificationSystem {
 			field.passIndex = (start + budget) % cells.size
 			for (i in 0 until budget) processCell(level, field, cells[(start + i) % cells.size], now)
 		}
-/*		val cells = field.active.toLongArray()
-		var processed = 0
-		for (cell in cells) {
-			if (processed++ >= MAX_CELLS_PER_PASS) break
-
-			val lvl = field.levelAt(cell, now)
-			if (lvl < RadLevel.LOW) {
-				field.setLevel(cell, lvl, now)
-				continue
-			}
-
-			diffuse(field, cell, lvl, now)
-			if (lvl >= RadLevel.MEDIUM) trySpawnCursor(level, cell, lvl)
-		}*/
 
 		for (player in level.players()) applyToPlayer(player, field, now)
 	}
@@ -211,25 +198,12 @@ object RotificationSystem {
 			return
 		}
 
-		if (lvl >= RotLevel.MODERATE) diffuse(field, cell, lvl, now)
-
-		//if (lvl >= RotLevel.MODERATE) infection(level, cell, lvl)
-		//if (lvl >= RotLevel.LOW) infectionGAS(level, cell, lvl)
-		//if (lvl >= RotLevel.MODERATE) trySpawnCursor(level, cell, lvl)
-	}
-
-	private fun diffuse(field: RotificationField, cell: Long, lvl: Float, now: Long) {
-		val out = lvl * DIFFUSE_SHARE
-		val each = out / 6f
-		val x = BlockPos.getX(cell)
-		val y = BlockPos.getY(cell)
-		val z = BlockPos.getZ(cell)
-		for (dir in Direction.entries) {
-			field.add(BlockPos.asLong(x + dir.stepX, y + dir.stepY, z + dir.stepZ), each, now)
+		effects.forEach { effect ->
+			effect.tick(level, field, cell, lvl, now)
 		}
-		field.setLevel(cell, lvl - out, now)
 	}
 
+	// TODO: Move into its own class called InfectionEffect
 	private fun infection(level: ServerLevel, cell: Long, lvl: Float) {
 		val x = (BlockPos.getX(cell) shl 3) + level.random.nextInt(8)
 		val z = (BlockPos.getZ(cell) shl 3) + level.random.nextInt(8)
@@ -250,6 +224,7 @@ object RotificationSystem {
 		}
 	}
 
+	// TODO: Move into its own class called InfectionEffect.
 	fun ServerLevel.hasSolidNeighbor(pos: BlockPos): Boolean {
 		val checkPos = BlockPos.MutableBlockPos()
 		for (dir in Direction.entries) {
@@ -264,26 +239,7 @@ object RotificationSystem {
 		return false
 	}
 
-	private fun infectionGAS(level: ServerLevel, cell: Long, lvl: Float) {
-		val x = (BlockPos.getX(cell) shl 3) + level.random.nextInt(8)
-		val z = (BlockPos.getZ(cell) shl 3) + level.random.nextInt(8)
-		val top = (BlockPos.getY(cell) shl 3) + 7
-		val bottom = (BlockPos.getZ(cell) shl 3)
-
-		val pos = BlockPos.MutableBlockPos(x, top, z)
-		if (!level.hasChunkAt(pos)) return
-
-		repeat(8) {
-			val state = level.getBlockState(pos)
-
-			if (pos.isNotSolid(level) && !state.`is`(ModContent.BlockTags.ROT_FAMILY) && level.hasSolidNeighbor(pos)) {
-				level.setBlockAndUpdate(pos.immutable(), ModContent.ROTIFICATION_GAS.defaultBlockState())
-			}
-
-			pos.move(Direction.DOWN)
-		}
-	}
-
+	// TODO: Move into its own class called InfectionEffect
 	private fun trySpawnCursor(level: ServerLevel, cell: Long, lvl: Float) {
 		if (CursorManager.list.size >= MAX_CURSORS) return
 
@@ -306,9 +262,8 @@ object RotificationSystem {
 		}
 	}
 
-	private const val SEND_RADIUS_H = 12   // cells (8 blocks each)
+	private const val SEND_RADIUS_H = 12
 	private const val SEND_RADIUS_V = 6
-	// The M4id codec sends a string, and Minecraft caps those at 32767 chars. Each cell costs ~14 chars.
 	private const val MAX_CELLS_SENT = 1500
 	private const val SEND_TOLERANCE = 0.001f
 	private val lastCells = HashMap<java.util.UUID, Long2FloatOpenHashMap>()
@@ -318,7 +273,7 @@ object RotificationSystem {
 		val it = a.long2FloatEntrySet().fastIterator()
 		while (it.hasNext()) {
 			val e = it.next()
-			if (!b.containsKey(e.longKey) || Math.abs(e.floatValue - b.get(e.longKey)) > tolerance) return false
+			if (!b.containsKey(e.longKey) || abs(e.floatValue - b.get(e.longKey)) > tolerance) return false
 		}
 		return true
 	}
@@ -372,8 +327,8 @@ object RotificationSystem {
 		sendCells(player, field, now)
 
 		val lvl = field.levelAt(RotificationField.cellOf(player.blockPosition()), now)
-		if (lvl < RotLevel.LOW) return
 
+		// TODO: Move into its own effect class
 		if (lvl >= RotLevel.MODERATE) {
 			val amplifier = if (lvl >= RotLevel.HIGH) 1 else 0
 			//player.addEffect(MobEffectInstance(MobEffects.WITHER, 60, amplifier))

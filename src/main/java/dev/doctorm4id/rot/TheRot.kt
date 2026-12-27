@@ -1,6 +1,7 @@
 package dev.doctorm4id.rot
 
 import dev.doctorm4id.m4id.M4id
+import dev.doctorm4id.rot.api.rotification.RotificationEffects
 import dev.doctorm4id.rot.systems.rotification.RotificationCellsMsg
 import net.minecraft.resources.ResourceLocation
 import org.slf4j.Logger
@@ -22,6 +23,7 @@ class TheRot {
 		LOGGER.debug( "{}: { version: {}; friendly_name: {} }", MOD_ID, MOD_VERSION, MOD_FRIENDLY_NAME )
 
 		TheRotConfig.init()
+		RotificationEffects().init()
 	}
 
 	fun onInitializeClient() {
