@@ -6,7 +6,7 @@ import dev.doctorm4id.rot.systems.rotification.effect.SpreadEffect
 
 class RotificationEffects {
     fun init() {
-        TheRotAPI.register(::SpreadEffect)
-        TheRotAPI.register(::GrassEffect)
+        TheRotAPI.registerEffect(::SpreadEffect)
+        TheRotAPI.registerEffect(::GrassEffect)
     }
 }

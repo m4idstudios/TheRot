@@ -3,6 +3,7 @@ package dev.doctorm4id.rot
 import com.sun.jna.Library
 import com.sun.jna.Native
 
+// Dont ask why this is here...
 interface RustFunctions : Library {
     fun add(a: Int, b: Int): Int
 }

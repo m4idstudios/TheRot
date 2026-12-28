@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import java.util.ArrayDeque
 import java.util.UUID
-import kotlin.random.Random
 
 open class VirtualCursor(var level: ServerLevel) : ICursor {
 	companion object {
@@ -159,8 +158,6 @@ open class VirtualCursor(var level: ServerLevel) : ICursor {
 			} else if (distSq.toLong() == minDistanceSq) {
 				bestPositions.add(neighbor)
 			}
-
-			bestPositions.shuffle(Random)
 		}
 
 		if (bestPositions.isEmpty()) {
