@@ -10,6 +10,8 @@ import dev.doctorm4id.rot.content.block.RotVeinBlock
 import dev.doctorm4id.rot.content.block.RottedFloraBlock
 import dev.doctorm4id.rot.content.block.RadiationGasBlock
 import dev.doctorm4id.rot.content.block.RottedBlock
+import dev.doctorm4id.rot.content.block.WoodenStandBlock
+import dev.doctorm4id.rot.content.block.entity.WoodenStandBlockEntity
 import dev.doctorm4id.rot.content.effect.RadiationEffect
 import dev.doctorm4id.rot.content.item.ChunkWand
 import dev.doctorm4id.rot.content.item.CursorWand
@@ -34,11 +36,13 @@ import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
 
 object ModContent : M4idAutoRegistrar {
+	// Items
 	val CURSOR_WAND_ITEM by "cursor_wand" forItem { CursorWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
 	val INFEST_WAND_ITEM by "infest_wand" forItem { InfestWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
@@ -48,7 +52,37 @@ object ModContent : M4idAutoRegistrar {
 	val VINW_WAND_ITEM by "vine_wand" forItem { VineWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
 
 	val ROTIFICATION_WAND_ITEM by "rotification_wand" forItem { RotificationWand(Item.Properties().rarity(Rarity.EPIC).stacksTo(1).fireResistant() ) }
+	//
 
+	// Wooden Stands
+	val OAK_STAND_BLOCK by "oak_stand" forBlock { WoodenStandBlock(BlockBehaviour.Properties.of()
+		.sound(SoundType.WOOD)
+		.strength(1.5f)
+		.randomTicks()
+		.noOcclusion()
+		.forceSolidOn()
+	) }
+	val OAK_STAND_BLOCK_ITEM by "oak_stand" forItem { BlockItem(OAK_STAND_BLOCK, Item.Properties() ) }
+
+	val CHERRY_STAND_BLOCK by "cherry_stand" forBlock { WoodenStandBlock(OAK_STAND_BLOCK.copyBlockProperties()) }
+	val CHERRY_STAND_BLOCK_ITEM by "cherry_stand" forItem { BlockItem(CHERRY_STAND_BLOCK, Item.Properties() ) }
+
+	val SPRUCE_STAND_BLOCK by "spruce_stand" forBlock { WoodenStandBlock(OAK_STAND_BLOCK.copyBlockProperties()) }
+	val SPRUCE_STAND_BLOCK_ITEM by "spruce_stand" forItem { BlockItem(SPRUCE_STAND_BLOCK, Item.Properties() ) }
+
+	val BIRCH_STAND_BLOCK by "birch_stand" forBlock { WoodenStandBlock(OAK_STAND_BLOCK.copyBlockProperties()) }
+	val BIRCH_STAND_BLOCK_ITEM by "birch_stand" forItem { BlockItem(BIRCH_STAND_BLOCK, Item.Properties() ) }
+
+	val WOODEN_STAND_BLOCK_ENTITY by "wooden_stand_entity".forRegistration(BuiltInRegistries.BLOCK_ENTITY_TYPE) {
+		BlockEntityType.Builder.of(
+			::WoodenStandBlockEntity,
+			OAK_STAND_BLOCK,
+			CHERRY_STAND_BLOCK,
+			SPRUCE_STAND_BLOCK,
+			BIRCH_STAND_BLOCK,
+		).build(null)
+	}
+	//
 
 	val BLOOMING_CYST_BLOCK by "blooming_cyst" forBlock { BloomingCystBlock(BlockBehaviour.Properties.of()
 		.sound(SoundType.HONEY_BLOCK)
@@ -147,6 +181,10 @@ object ModContent : M4idAutoRegistrar {
 					output.accept(ROTTED_VEIN_ITEM)
 
 					output.accept(ROTIFICATION_GAS_ITEM)
+					output.accept(OAK_STAND_BLOCK_ITEM)
+					output.accept(CHERRY_STAND_BLOCK_ITEM)
+					output.accept(SPRUCE_STAND_BLOCK_ITEM)
+					output.accept(BIRCH_STAND_BLOCK_ITEM)
 				}
 				.build()
 		}

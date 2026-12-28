@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "tall=false": { "model": "rot:block/cherry_stand" },
+    "tall=true": { "model": "rot:block/cherry_stand_tall" }
+  }
+}

@@ -1,0 +1,7 @@
+{
+	"parent": "rot:block/wooden_stand_tall",
+	"textures": {
+		"1": "minecraft:block/stripped_birch_log_top",
+		"2": "minecraft:block/stripped_birch_log"
+	}
+}

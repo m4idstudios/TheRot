@@ -2,11 +2,14 @@ package dev.doctorm4id.rot.platform.neoforge
 
 import dev.doctorm4id.rot.TheRot
 import dev.doctorm4id.rot.TheRotClient
+import dev.doctorm4id.rot.content.ModContent
+import dev.doctorm4id.rot.content.block.entity.WoodenStandBlockEntityRenderer
 import dev.doctorm4id.rot.systems.rotification.RotificationClientTick
 import dev.doctorm4id.rot.systems.rotification.RotificationView
 import net.minecraft.client.Minecraft
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
+import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
@@ -17,6 +20,14 @@ object NeoforgeClientEventSubscriber {
 	@SubscribeEvent
 	fun onClientSetup(event: FMLClientSetupEvent) {
 		TheRot().onInitializeClient()
+	}
+
+	@SubscribeEvent
+	fun registerRenderers(event: EntityRenderersEvent.RegisterRenderers) {
+		event.registerBlockEntityRenderer(
+			ModContent.WOODEN_STAND_BLOCK_ENTITY,
+			{ context -> WoodenStandBlockEntityRenderer(context) }
+		)
 	}
 
 	@SubscribeEvent

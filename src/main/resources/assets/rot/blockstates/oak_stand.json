@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "tall=false": { "model": "rot:block/oak_stand" },
+    "tall=true": { "model": "rot:block/oak_stand_tall" }
+  }
+}
