@@ -24,6 +24,21 @@ class FabricClientEntrypoint : ClientModInitializer {
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
+			ModContent.CHERRY_STAND_BLOCK,
+			RenderType.cutout()
+		)
+
+		BlockRenderLayerMap.INSTANCE.putBlock(
+			ModContent.OAK_STAND_BLOCK,
+			RenderType.cutout()
+		)
+
+		BlockRenderLayerMap.INSTANCE.putBlock(
+			ModContent.CHALK_BLOCK,
+			RenderType.cutout()
+		)
+
+		BlockRenderLayerMap.INSTANCE.putBlock(
 			ModContent.ROTTED_GRASS,
 			RenderType.cutout()
 		)

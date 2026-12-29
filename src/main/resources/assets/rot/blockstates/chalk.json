@@ -1,0 +1,226 @@
+{
+  "multipart": [
+    {
+      "when": { "north": "true" },
+      "apply": [
+        { "model": "rot:block/chalk", "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "weight": 1 }
+      ]
+    },
+    {
+      "when": { "east": "true" },
+      "apply": [
+        { "model": "rot:block/chalk", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "y": 90, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": { "south": "true" },
+      "apply": [
+        { "model": "rot:block/chalk", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "y": 180, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": { "west": "true" },
+      "apply": [
+        { "model": "rot:block/chalk", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "y": 270, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": { "up": "true" },
+      "apply": [
+        { "model": "rot:block/chalk", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "x": 270, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": { "down": "true" },
+      "apply": [
+        { "model": "rot:block/chalk", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "x": 90, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": [
+        { "model": "rot:block/chalk", "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "weight": 1 }
+      ]
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": [
+        { "model": "rot:block/chalk", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "y": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "y": 90, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": [
+        { "model": "rot:block/chalk", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "y": 180, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "y": 180, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": [
+        { "model": "rot:block/chalk", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "y": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "y": 270, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": [
+        { "model": "rot:block/chalk", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "x": 270, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "x": 270, "uvlock": true, "weight": 1 }
+      ]
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": [
+        { "model": "rot:block/chalk", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_2_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_3_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_4_mirrored", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5", "x": 90, "uvlock": true, "weight": 1 },
+        { "model": "rot:block/chalk_mark_5_mirrored", "x": 90, "uvlock": true, "weight": 1 }
+      ]
+    }
+  ]
+}

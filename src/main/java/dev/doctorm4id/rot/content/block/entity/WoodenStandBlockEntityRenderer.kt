@@ -7,7 +7,6 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
-import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.level.block.entity.BlockEntity
 
@@ -19,15 +18,13 @@ class WoodenStandBlockEntityRenderer(context: BlockEntityRendererProvider.Contex
         val stack = stand.stack
         if (stack.isEmpty || stand.blockState.getValue(WoodenStandBlock.TALL)) return
 
-        val item = stack.item
-        val isBlockItem = item is BlockItem && item.block.defaultBlockState().isSolid
-
         val scale = 0.5f
 
         poseStack.pushPose()
-        poseStack.translate(0.5, 13.0 / 16.0, 0.5)
+        poseStack.translate(0.5, 13.25 / 16.0, 0.5)
         poseStack.scale(scale, scale, scale)
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0f))
+        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0f))
         Minecraft.getInstance().itemRenderer.renderStatic(
             stack,
             ItemDisplayContext.FIXED,

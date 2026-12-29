@@ -1,0 +1,9 @@
+{
+	"render_type": "minecraft:cutout",
+	"parent": "rot:block/wooden_stand_active",
+	"textures": {
+		"1": "minecraft:block/stripped_cherry_log_top",
+		"2": "minecraft:block/stripped_cherry_log",
+		"3": "rot:block/wooden_stand_activee"
+	}
+}

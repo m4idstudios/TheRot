@@ -1,6 +1,16 @@
 {
   "variants": {
-    "tall=false": { "model": "rot:block/cherry_stand" },
-    "tall=true": { "model": "rot:block/cherry_stand_tall" }
+    "active=false,tall=false": {
+      "model": "rot:block/cherry_stand"
+    },
+    "active=false,tall=true": {
+      "model": "rot:block/cherry_stand_tall"
+    },
+    "active=true,tall=false": {
+      "model": "rot:block/cherry_stand_active"
+    },
+    "active=true,tall=true": {
+      "model": "rot:block/cherry_stand_active"
+    }
   }
 }
