@@ -2,8 +2,8 @@ package dev.doctorm4id.rot.platform.neoforge
 
 import dev.doctorm4id.rot.TheRot
 import dev.doctorm4id.rot.TheRotClient
-import dev.doctorm4id.rot.content.ModContent
-import dev.doctorm4id.rot.content.block.entity.WoodenStandBlockEntityRenderer
+import dev.doctorm4id.rot.content.ModRegistrations
+import dev.doctorm4id.rot.content.magic.WoodenStandBlockEntityRenderer
 import dev.doctorm4id.rot.systems.rotification.RotificationClientTick
 import dev.doctorm4id.rot.systems.rotification.RotificationView
 import net.minecraft.client.Minecraft
@@ -25,7 +25,7 @@ object NeoforgeClientEventSubscriber {
 	@SubscribeEvent
 	fun registerRenderers(event: EntityRenderersEvent.RegisterRenderers) {
 		event.registerBlockEntityRenderer(
-			ModContent.WOODEN_STAND_BLOCK_ENTITY,
+			ModRegistrations.Magic.WOODEN_STAND_BLOCK_ENTITY,
 			{ context -> WoodenStandBlockEntityRenderer(context) }
 		)
 	}

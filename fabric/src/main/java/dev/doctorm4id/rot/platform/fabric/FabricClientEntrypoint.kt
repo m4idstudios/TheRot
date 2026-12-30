@@ -2,8 +2,8 @@ package dev.doctorm4id.rot.platform.fabric
 
 import dev.doctorm4id.rot.TheRot
 import dev.doctorm4id.rot.TheRotClient
-import dev.doctorm4id.rot.content.ModContent
-import dev.doctorm4id.rot.content.block.entity.WoodenStandBlockEntityRenderer
+import dev.doctorm4id.rot.content.ModRegistrations
+import dev.doctorm4id.rot.content.magic.WoodenStandBlockEntityRenderer
 import dev.doctorm4id.rot.systems.rotification.RotificationClientTick
 import dev.doctorm4id.rot.systems.rotification.RotificationView
 import net.fabricmc.api.ClientModInitializer
@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers
 
 class FabricClientEntrypoint : ClientModInitializer {
@@ -19,37 +18,37 @@ class FabricClientEntrypoint : ClientModInitializer {
 		TheRot().onInitializeClient()
 
 		BlockEntityRenderers.register(
-			ModContent.WOODEN_STAND_BLOCK_ENTITY,
+			ModRegistrations.Magic.WOODEN_STAND_BLOCK_ENTITY,
 			{ context -> WoodenStandBlockEntityRenderer(context) }
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
-			ModContent.CHERRY_STAND_BLOCK,
+			ModRegistrations.Magic.CHERRY_STAND_BLOCK,
 			RenderType.cutout()
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
-			ModContent.OAK_STAND_BLOCK,
+			ModRegistrations.Magic.OAK_STAND_BLOCK,
 			RenderType.cutout()
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
-			ModContent.CHALK_BLOCK,
+			ModRegistrations.Magic.CHALK_BLOCK,
 			RenderType.cutout()
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
-			ModContent.ROTTED_GRASS,
+			ModRegistrations.Rot.ROTTED_GRASS,
 			RenderType.cutout()
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
-			ModContent.ROTIFICATION_GAS,
+			ModRegistrations.Rot.ROTIFICATION_GAS,
 			RenderType.translucent()
 		)
 
 		BlockRenderLayerMap.INSTANCE.putBlock(
-			ModContent.ROTTED_VEIN,
+			ModRegistrations.Rot.ROTTED_VEIN,
 			RenderType.cutout()
 		)
 

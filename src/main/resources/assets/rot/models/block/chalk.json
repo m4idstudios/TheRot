@@ -2,8 +2,8 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "particle": "rot:block/mark_1",
-    "chalk": "rot:block/mark_1"
+    "particle": "rot:block/chalk/mark_1",
+    "chalk": "rot:block/chalk/mark_1"
   },
   "elements": [
     {

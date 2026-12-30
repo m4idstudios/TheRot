@@ -1,6 +1,6 @@
 package dev.doctorm4id.rot.api.rotification
 
-import dev.doctorm4id.rot.systems.rotification.RotificationField
+import dev.doctorm4id.rot.systems.rotification.data.RotificationField
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 

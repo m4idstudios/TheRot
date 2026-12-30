@@ -1,9 +1,9 @@
 package dev.doctorm4id.rot.platform.neoforge
 
-import dev.doctorm4id.rot.content.ModContent
-import dev.doctorm4id.rot.systems.CursorManager
-import dev.doctorm4id.m4id.registration.M4idRegistrar
+import dev.doctorm4id.rot.TheRot
 import dev.doctorm4id.rot.TheRotCommands
+import dev.doctorm4id.rot.content.ModRegistrations
+import dev.doctorm4id.rot.systems.cursor.CursorManager
 import dev.doctorm4id.rot.systems.rotification.RotificationSystem
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
@@ -19,9 +19,9 @@ import net.neoforged.neoforge.registries.RegisterEvent
 object NeoforgeEventSubscriber {
 	@SubscribeEvent
 	fun registerRegistryContent(evt: RegisterEvent) {
-		M4idRegistrar[ModContent].content.forEach { entry ->
+		ModRegistrations.entries.forEach { entry ->
 			evt.register(entry.registry.key() as ResourceKey<out Registry<Any>>) {
-				it.register(ResourceLocation.fromNamespaceAndPath(ModContent.getId(), entry.itemId), entry.item.value!!)
+				it.register(ResourceLocation.fromNamespaceAndPath(TheRot.MOD_ID, entry.itemId), entry.item.value!!)
 			}
 		}
 	}

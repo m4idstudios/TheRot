@@ -1,7 +1,7 @@
 package dev.doctorm4id.rot.platform.fabric
 
 import dev.doctorm4id.rot.TheRotCommands
-import dev.doctorm4id.rot.systems.CursorManager
+import dev.doctorm4id.rot.systems.cursor.CursorManager
 import dev.doctorm4id.rot.systems.rotification.RotificationSystem
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
