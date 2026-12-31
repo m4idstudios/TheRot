@@ -1,6 +1,9 @@
 <div align="center">
 
-<a><img src="https://github.com/user-attachments/assets/ee3a24ac-6c6b-40fe-9b45-cadc113035d3"></a>
+<!-- This content will not appear in the rendered Markdown -->
+
+<!-- <a><img src="https://github.com/user-attachments/assets/ee3a24ac-6c6b-40fe-9b45-cadc113035d3"></a>  -->
+<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/c6a16f43-5232-4bd8-a41b-65cd61d44738" />
 
 [![REQUIRES - FABRIC API](https://img.shields.io/badge/REQUIRES-M4id-000000?style=for-the-badge)](https://modrinth.com/mod/fabric)
 [![CHAT WITH US ON - DISCORD](https://img.shields.io/badge/CHAT_WITH_US_ON-DISCORD-5865F2?style=for-the-badge&logo=discord)](https://discord.m4idstudios.com)
@@ -12,7 +15,7 @@
 
 </div>
 
-<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
+<img alt="therot_bar" src="https://github.com/user-attachments/assets/a7796c8a-0742-45a7-893b-5fe5464ae1ea" />
 
 # About
 **The Rot** is a infection mod aiming to be vanilla friendly.
@@ -21,7 +24,7 @@ TODO: Update dat description RAH.
 
 For any questions, join the [Discord server](https://discord.m4idstudios.com).
 
-<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
+<img alt="therot_bar" src="https://github.com/user-attachments/assets/a7796c8a-0742-45a7-893b-5fe5464ae1ea" />
 
 # Creator Note
 - **The Rot is in ALPHA** It does not begin on it's own, simply a demo. To start an infection, enter Creative Mode and get the beautiful wands to start messing around.
@@ -32,7 +35,7 @@ For any questions, join the [Discord server](https://discord.m4idstudios.com).
 
 - Constructive criticism, feedback, feature requests, suggestions, bug reports, and contributions are always welcome and greatly appreciated!
 
-<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
+<img alt="therot_bar" src="https://github.com/user-attachments/assets/a7796c8a-0742-45a7-893b-5fe5464ae1ea" />
 
 # FaQ
 ### **Q: Are you going to support Neoforge?** 
@@ -50,6 +53,4 @@ A: Likely not, as M4id is only in 1.21.1 currently. I can see about doing it, bu
 ### **Q: Is this mod AI-generated?**
 A: NO, it is fully HUMAN MADE.
 
-<img alt="bar" src="https://github.com/user-attachments/assets/da70f535-ed6e-4427-930e-080edbcf05b4" />
-
-<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/effe3d34-0ad4-4614-9da0-485e5f7ccb44" />
+<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/145ae292-dbdc-4686-9029-083001d8df56" />
