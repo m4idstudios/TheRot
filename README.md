@@ -3,7 +3,7 @@
 <!-- This content will not appear in the rendered Markdown -->
 
 <!-- <a><img src="https://github.com/user-attachments/assets/ee3a24ac-6c6b-40fe-9b45-cadc113035d3"></a>  -->
-<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/c6a16f43-5232-4bd8-a41b-65cd61d44738" />
+<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/ea3d2d46-874e-4096-8fb3-e11adfcaefbf" />
 
 [![REQUIRES - FABRIC API](https://img.shields.io/badge/REQUIRES-M4id-000000?style=for-the-badge)](https://modrinth.com/mod/fabric)
 [![CHAT WITH US ON - DISCORD](https://img.shields.io/badge/CHAT_WITH_US_ON-DISCORD-5865F2?style=for-the-badge&logo=discord)](https://discord.m4idstudios.com)
@@ -53,4 +53,4 @@ A: Likely not, as M4id is only in 1.21.1 currently. I can see about doing it, bu
 ### **Q: Is this mod AI-generated?**
 A: NO, it is fully HUMAN MADE.
 
-<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/145ae292-dbdc-4686-9029-083001d8df56" />
+<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/b4884561-6127-4528-9362-6fbe44640530" />
