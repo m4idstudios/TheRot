@@ -53,4 +53,6 @@ A: Likely not, as M4id is only in 1.21.1 currently. I can see about doing it, bu
 ### **Q: Is this mod AI-generated?**
 A: NO, it is fully HUMAN MADE.
 
+<img alt="therot_bar" src="https://github.com/user-attachments/assets/a7796c8a-0742-45a7-893b-5fe5464ae1ea" />
+
 <img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/052dd52e-9b51-47cf-9a33-92a70ffba16b" />
