@@ -3,7 +3,7 @@
 <!-- This content will not appear in the rendered Markdown -->
 
 <!-- <a><img src="https://github.com/user-attachments/assets/ee3a24ac-6c6b-40fe-9b45-cadc113035d3"></a>  -->
-<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/ea3d2d46-874e-4096-8fb3-e11adfcaefbf" />
+<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/e8582e2f-a017-4fb8-946f-1600b5fb0572" />
 
 [![REQUIRES - FABRIC API](https://img.shields.io/badge/REQUIRES-M4id-000000?style=for-the-badge)](https://modrinth.com/mod/fabric)
 [![CHAT WITH US ON - DISCORD](https://img.shields.io/badge/CHAT_WITH_US_ON-DISCORD-5865F2?style=for-the-badge&logo=discord)](https://discord.m4idstudios.com)
@@ -15,7 +15,7 @@
 
 </div>
 
-<img alt="therot_bar" src="https://github.com/user-attachments/assets/e8582e2f-a017-4fb8-946f-1600b5fb0572" />
+<img alt="therot_bar" src="https://github.com/user-attachments/assets/a7796c8a-0742-45a7-893b-5fe5464ae1ea" />
 
 # About
 **The Rot** is a infection mod aiming to be vanilla friendly.
