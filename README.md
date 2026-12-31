@@ -3,7 +3,7 @@
 <!-- This content will not appear in the rendered Markdown -->
 
 <!-- <a><img src="https://github.com/user-attachments/assets/ee3a24ac-6c6b-40fe-9b45-cadc113035d3"></a>  -->
-<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/e8582e2f-a017-4fb8-946f-1600b5fb0572" />
+<img alt="therot_banner_temp" src="https://github.com/user-attachments/assets/8c23d39d-48d5-4b5e-87cc-ce89b393ecf9" />
 
 [![REQUIRES - FABRIC API](https://img.shields.io/badge/REQUIRES-M4id-000000?style=for-the-badge)](https://modrinth.com/mod/fabric)
 [![CHAT WITH US ON - DISCORD](https://img.shields.io/badge/CHAT_WITH_US_ON-DISCORD-5865F2?style=for-the-badge&logo=discord)](https://discord.m4idstudios.com)
@@ -55,4 +55,5 @@ A: NO, it is fully HUMAN MADE.
 
 <img alt="therot_bar" src="https://github.com/user-attachments/assets/a7796c8a-0742-45a7-893b-5fe5464ae1ea" />
 
-<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/052dd52e-9b51-47cf-9a33-92a70ffba16b" />
+<img alt="M4ID Studios. Made by Cat(s) <3" src="https://github.com/user-attachments/assets/c658fe70-4b78-464a-82bf-05d09e326516<img width="1904" height="1028" alt="therot_banner_temp" src="https://github.com/user-attachments/assets/0bec0a85-2ee2-461e-aa75-92fdb74afd6a" />
+" />
