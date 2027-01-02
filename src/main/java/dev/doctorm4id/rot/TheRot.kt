@@ -25,7 +25,9 @@ class TheRot {
 		TheRotConfig.init()
 		RotificationEffects().init()
 
-		LOGGER.info("Rust add function! 1 + 5 = "+RustMath.add(1,5).toString())
+		if (!System.getProperty("rot.native.path").isNullOrBlank()) {
+			LOGGER.info("Rust add function! 1 + 5 = {}", RustMath.add(1, 5))
+		}
 	}
 
 	fun onInitializeClient() {

@@ -1,0 +1,36 @@
+name: Build Rust libraries
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            library: librot_native.so
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            library: rot_native.dll
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            library: librot_native.dylib
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - run: cargo build --release --manifest-path native/rot-native/Cargo.toml --target ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rot-native-${{ matrix.target }}
+          path: native/rot-native/target/${{ matrix.target }}/release/${{ matrix.library }}
